@@ -916,6 +916,69 @@ iframe.padding-20 {
     width: 100%;
     height: 450px;
 }
+
+.faq-section {
+    padding: 50px 20px 70px;
+}
+
+.faq-section h2 {
+    margin: 0 0 8px;
+}
+
+.faq-list {
+    width: 100%;
+    margin-top: 25px;
+    display: grid;
+    gap: 12px;
+}
+
+.faq-list details {
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background: var(--wte);
+    box-shadow: 0 6px 20px rgba(10, 10, 12, 0.06);
+}
+
+.faq-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+    color: var(--blk);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::after {
+    content: "+";
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primaryColor);
+    color: var(--wte);
+    font-size: 22px;
+    line-height: 32px;
+    text-align: center;
+}
+
+.faq-list details[open] summary::after {
+    content: "-";
+}
+
+.faq-list details p {
+    padding: 0 20px 20px;
+    color: var(--blk);
+    opacity: 0.6;
+    line-height: 1.7;
+}
   h3 {
     font-size: 25px;
     position: relative;
@@ -1698,6 +1761,31 @@ footer .content form input {
     iframe.padding-20 {
         height: 320px;
         padding-inline: 16px;
+    }
+
+    .faq-section {
+        padding: 38px 16px 50px;
+    }
+
+    .faq-list {
+        margin-top: 20px;
+    }
+
+    .faq-list summary {
+        gap: 12px;
+        padding: 16px;
+        line-height: 1.35;
+    }
+
+    .faq-list summary::after {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+    }
+
+    .faq-list details p {
+        padding: 0 16px 16px;
     }
 
     .freturedProducts {
