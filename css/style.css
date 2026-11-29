@@ -673,7 +673,7 @@ nav .buttons button {
 
 .contactDetails {
     gap: 20px;
-    height: 200px;
+    min-height: 200px;
 }
 
 .contactDetails .item {
@@ -909,6 +909,12 @@ footer .content .socialmediaicons li {
     padding: 5px;
     border-radius: 10px;
 
+}
+
+iframe.padding-20 {
+    display: block;
+    width: 100%;
+    height: 450px;
 }
   h3 {
     font-size: 25px;
@@ -1392,6 +1398,21 @@ footer .content form input {
     .whyUs .item:first-child {
         grid-column: 1 / -1;
     }
+
+    .contactDetails {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+    }
+
+    .imageAndForm {
+        align-items: stretch;
+    }
+
+    .imageAndForm img {
+        width: 42%;
+        height: auto;
+        object-fit: cover;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1499,6 +1520,34 @@ footer .content form input {
         line-height: 1.5;
     }
 
+    .contactDetails {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .contactDetails .item {
+        min-height: 150px;
+    }
+
+    .imageAndForm {
+        flex-direction: column;
+    }
+
+    .imageAndForm .contactform,
+    .imageAndForm img {
+        width: 100%;
+    }
+
+    .imageAndForm img {
+        max-height: 360px;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    iframe.padding-20 {
+        height: 380px;
+    }
+
     .inventory{
         flex-direction: column;
     }
@@ -1597,6 +1646,58 @@ footer .content form input {
         font-size: clamp(28px, 8vw, 38px);
         line-height: 1.15;
         letter-spacing: -1px;
+    }
+
+    .padding-20 {
+        padding-inline: 16px;
+    }
+
+    .contactDetails {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-inline: 16px;
+    }
+
+    .contactDetails .item {
+        min-height: 0;
+        align-items: center;
+        padding: 14px;
+    }
+
+    .contactDetails .item .icon {
+        flex: 0 0 48px;
+    }
+
+    .contactDetails .item .content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .imageAndForm {
+        gap: 16px;
+        padding-inline: 16px;
+    }
+
+    .imageAndForm .contactform {
+        padding: 16px;
+    }
+
+    .imageAndForm .contactform fieldset {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .imageAndForm .contactform fieldset .col {
+        width: 100%;
+    }
+
+    .imageAndForm .contactform textarea {
+        height: 160px;
+    }
+
+    iframe.padding-20 {
+        height: 320px;
+        padding-inline: 16px;
     }
 
     .freturedProducts {
