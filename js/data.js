@@ -1,25 +1,105 @@
 const carsData = [
+     {
+        id: 1,
+        name: 'Fah Car',
+        make: 'Fah Brand',
+        yearMade: 2025,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-red'
+            },
+            {
+                code: '#00f',
+                name: 'Blue',
+                img: 'car-blue'
+            },
+            {
+                code: '#0f0',
+                name: 'Green',
+                img: 'car-green'
+            },
+             {
+                code: '#ff8000',
+                name: 'Orange',
+                img: 'car-orange'
+            }
+        ],
+        fuelCapacity: 8.0,
+        power: 7993,
+        price: 8500000,
+        imgSrc: 'car-red.jpg',
+        imgAlt: 'Bugatti Divo',
+        featured: true
+    },
     {
+        id: 2,
         name: 'Bugatti Divo',
         make: 'Bugatti',
         yearMade: 2025,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'White',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-red'
+            },
+            {
+                code: '#00f',
+                name: 'Blue',
+                img: 'car-blue'
+            },
+            {
+                code: '#0f0',
+                name: 'Green',
+                img: 'car-green'
+            },
+             {
+                code: '#ff8000',
+                name: 'Orange',
+                img: 'car-orange'
+            }
+        ],
         fuelCapacity: 8.0,
         power: 7993,
         price: 8500000,
         imgSrc: 'car-Bugatti-Divo-White.jpg',
         imgAlt: 'Bugatti Divo',
-        featured: true
+        featured: false
     },
     {
+        id: 3,
         name: 'Bugatti Chiron Super Sport',
         make: 'Bugatti',
         yearMade: 2024,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'White',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-red'
+            },
+            {
+                code: '#00f',
+                name: 'Blue',
+                img: 'car-blue'
+            },
+            {
+                code: '#0f0',
+                name: 'Green',
+                img: 'car-green'
+            },
+             {
+                code: '#ff8000',
+                name: 'Orange',
+                img: 'car-orange'
+            }
+        ],
         fuelCapacity: 8.0,
         power: 7993,
         price: 3900000,
@@ -28,6 +108,7 @@ const carsData = [
         featured: true
     },
     {
+        id: 4,
         name: 'La Ferrari',
         make: 'Ferrari',
         yearMade: 2023,
@@ -42,6 +123,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 5,
         name: 'Mercedes-AMG G 63',
         make: 'Mercedes-Benz',
         yearMade: 2024,
@@ -56,6 +138,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 6,
         name: 'Rolls-Royce Wraith Black',
         make: 'Rolls-Royce',
         yearMade: 2024,
@@ -70,6 +153,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 7,
         name: 'Rolls-Royce Cullinan',
         make: 'Rolls-Royce',
         yearMade: 2025,
@@ -84,12 +168,34 @@ const carsData = [
         featured: false
     },
     {
+        id: 8,
         name: 'BMW M8',
         make: 'BMW',
         yearMade: 2024,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'Silver',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-red'
+            },
+            {
+                code: '#00f',
+                name: 'Blue',
+                img: 'car-blue'
+            },
+            {
+                code: '#0f0',
+                name: 'Green',
+                img: 'car-green'
+            },
+             {
+                code: '#ff8000',
+                name: 'Orange',
+                img: 'car-orange'
+            }
+        ],
         fuelCapacity: 3.0,
         power: 2993,
         price: 85000,
@@ -98,12 +204,34 @@ const carsData = [
         featured: true
     },
     {
+        id: 9,
         name: 'Porsche 911 GT3 RS',
         make: 'Porsche',
         yearMade: 2023,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'Silver',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-red'
+            },
+            {
+                code: '#00f',
+                name: 'Blue',
+                img: 'car-blue'
+            },
+            {
+                code: '#0f0',
+                name: 'Green',
+                img: 'car-green'
+            },
+             {
+                code: '#ff8000',
+                name: 'Orange',
+                img: 'car-orange'
+            }
+        ],
         fuelCapacity: 4.0,
         power: 3996,
         price: 450000,
@@ -112,12 +240,17 @@ const carsData = [
         featured: false
     },
     {
+        id: 10,
         name: 'Audi RS6 Avant',
         make: 'Audi',
         yearMade: 2026,
         transmission: 'Automatic',
         fuel: 'hybrid',
-        color: 'Silver',
+        color: [{
+            code: 'silver',
+            name: 'Silver',
+            img: 'car-Audi-RS6-Avant-Silver.jpg'
+        }],
         fuelCapacity: 4.0,
         power: 3996,
         price: 130000,
@@ -126,6 +259,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 11,
         name: 'Ferrari F8 Tributo',
         make: 'Ferrari',
         yearMade: 2021,
@@ -140,6 +274,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 12,
         name: 'Bugatti Tourbillon',
         make: 'Bugatti',
         yearMade: 2026,
@@ -154,6 +289,7 @@ const carsData = [
         featured: false
     },
     {
+        id: 13,
         name: 'Rolls-Royce Wraith White',
         make: 'Rolls-Royce',
         yearMade: 2025,
@@ -168,12 +304,17 @@ const carsData = [
         featured: false
     },
     {
+        id: 14,
         name: 'BMW M4',
         make: 'BMW',
         yearMade: 2022,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'White',
+         color: [{
+            code: 'white',
+            name: 'White',
+            img: 'car-BMW-M4-White.jpg'
+        }],
         fuelCapacity: 3.0,
         power: 2993,
         price: 82000,
@@ -182,6 +323,8 @@ const carsData = [
         featured: true
     },
     {
+
+        id: 15,
         name: 'Lamborghini Revuelto',
         make: 'Lamborghini',
         yearMade: 2026,

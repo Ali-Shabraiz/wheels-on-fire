@@ -48,7 +48,7 @@ document.querySelectorAll("nav").forEach((nav) => {
         }
     });
 });
-function displayCarCards(data,base = '../'){
+function displayCarCards(data, base = '../') {
     var container = document.getElementById('cardContainer');
     if (!container) return;
     container.replaceChildren();
@@ -61,8 +61,19 @@ function displayCarCards(data,base = '../'){
     data.forEach(car => {
         var cardItem = document.createElement('div');
         cardItem.classList.add('item');
-        cardItem.innerHTML = `
-             <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}">
+        let str = ``;
+        str += `
+        <div class="imageContainer" id="imageContainer-${car.id}">
+        <div class="img newImageBox">
+        
+                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="newImage" id="newImage">
+            
+        </div>
+        <div class="img oldImageBox">
+                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="oldImage" id="oldImage">
+        </div>
+             
+             </div>
             <h3>${car.name}</h3>
             <div class="carDetails">
                 <span class="fa fa-calendar"></span>
@@ -74,15 +85,59 @@ function displayCarCards(data,base = '../'){
                 <span class="fa fa-gauge-high"></span>
                 ${car.power}CC
             </div>
+            <div class="colorBox">`
+                var count = -1;
+                console.log(car.color)
+                car.color.forEach(clr => {
+                    console.log(clr)
+                    if(!count){
+                        str += `<span class="active" data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
+                    } else
+                        str += `<span data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
+
+                    count++;
+                })
+
+             
+            str +=`</div>
             <div class="flex-box">
                 <strong>${car.price.toLocaleString("en-US")}</strong>
                 <button class="fa fa-arrow-right"></button>
             </div>
         `;
+        cardItem.innerHTML = str;
         container.appendChild(cardItem);
     });
 }
+var base = (document.body.classList.contains('inventoryPage') ? '../' : './');
+function changeColorOfCar(img,element, id) {
+    let oldColor = 'green'
+    const color = element.dataset.clr;
 
+    element.parentElement.querySelector('.active').classList.remove('active');
+    element.classList.add('active')
+    const width = (element.parentElement.parentElement.querySelector('.img').getBoundingClientRect().width);
+    // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).classList.add('fixWitdth');
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = width+'px';
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = width+'px';
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).classList.add('fixWitdth');
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.add('fixWitdth');
+    // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.setProperty('--w', `${width}px`);
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).style.setProperty('--w', `${width}px`);
+    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).style.setProperty('--w', `${width}px`);
+    document.querySelector(`#imageContainer-${id} .newImage`).src = `${base}assets/cars/car-${color}.jpg`;
+    document.querySelector(`#imageContainer-${id}`).classList.add('animate');
+    setTimeout(() => {
+        document.querySelector(`#imageContainer-${id}`).classList.remove('animate');
+        document.querySelector(`#imageContainer-${id} .oldImage`).src = `${base}assets/cars/car-${color}.jpg`;
+        // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = '100%';
+        // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = '100%';
+        element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.remove('fixWitdth');
+        element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).classList.remove('fixWitdth');
+        
+        oldColor = color;
+    }, 600);
+}
 function initInventoryFilters() {
     const form = document.getElementById('inventory-filters');
     const container = document.getElementById('cardContainer');
