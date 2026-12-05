@@ -102,7 +102,7 @@ function displayCarCards(data, base = '../') {
             str +=`</div>
             <div class="flex-box">
                 <strong>${car.price.toLocaleString("en-US")}</strong>
-                <button class="fa fa-arrow-right"></button>
+                <button onclick="window.open('${base}carDetail/index.html?id=${car.id}')" class="fa fa-arrow-right"></button>
             </div>
         `;
         cardItem.innerHTML = str;
@@ -129,7 +129,7 @@ function changeColorOfCar(img,element, id) {
     document.querySelector(`#imageContainer-${id}`).classList.add('animate');
     setTimeout(() => {
         document.querySelector(`#imageContainer-${id}`).classList.remove('animate');
-        document.querySelector(`#imageContainer-${id} .oldImage`).src = `${base}assets/cars/car-${color}.jpg`;
+        document.querySelector(`#imageContainer-${id} .oldImage`).src = `${base}assets/cars/${img}`;
         // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = '100%';
         // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = '100%';
         element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.remove('fixWitdth');
