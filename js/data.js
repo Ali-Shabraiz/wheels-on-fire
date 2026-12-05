@@ -10,22 +10,22 @@ const carsData = [
             {
                 code: '#f00',
                 name: 'Red',
-                img: 'car-red'
+                img: 'car-red.jpg'
             },
             {
                 code: '#00f',
                 name: 'Blue',
-                img: 'car-blue'
+                img: 'car-blue.jpg'
             },
             {
                 code: '#0f0',
                 name: 'Green',
-                img: 'car-green'
+                img: 'car-green.jpg'
             },
              {
                 code: '#ff8000',
                 name: 'Orange',
-                img: 'car-orange'
+                img: 'car-orange.jpg'
             }
         ],
         fuelCapacity: 8.0,

@@ -125,7 +125,7 @@ function changeColorOfCar(img,element, id) {
     // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.setProperty('--w', `${width}px`);
     element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).style.setProperty('--w', `${width}px`);
     element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).style.setProperty('--w', `${width}px`);
-    document.querySelector(`#imageContainer-${id} .newImage`).src = `${base}assets/cars/car-${color}.jpg`;
+    document.querySelector(`#imageContainer-${id} .newImage`).src = `${base}assets/cars/${img}`;
     document.querySelector(`#imageContainer-${id}`).classList.add('animate');
     setTimeout(() => {
         document.querySelector(`#imageContainer-${id}`).classList.remove('animate');
