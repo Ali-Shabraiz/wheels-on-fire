@@ -13,7 +13,7 @@ const carsData = [
                 img: 'car-red.jpg'
             },
             {
-                code: '#00f',
+                code: '#0000ff',
                 name: 'Blue',
                 img: 'car-blue.jpg'
             },

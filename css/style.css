@@ -27,6 +27,18 @@ body {
     background-color: var(--wte);
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 input:focus,
 textarea:focus {
     border-color: var(--silver);
@@ -657,6 +669,25 @@ nav .buttons button {
 
 .padding-20 {
     padding: 5px 20px;
+}
+
+.latest-collection {
+    color: var(--blk);
+    text-transform: none;
+    font-size: 2em;
+    font-weight: 500;
+    letter-spacing: -2px;
+    margin-top: 0;
+}
+
+.latest-collection::after {
+    content: none;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .contactDetails .item,
@@ -1763,7 +1794,8 @@ footer .content form input {
         gap: 10px;
     }
 
-    h1.padding-20 {
+    h1.padding-20,
+    h2.latest-collection {
         padding-top: 10px;
         padding-bottom: 15px;
         font-size: clamp(28px, 8vw, 38px);
@@ -1898,7 +1930,8 @@ footer .content form input {
     .aboutUs .content h1,
     .motivation + h1,
     .whyUs + h1,
-    h1.padding-20 {
+    h1.padding-20,
+    h2.latest-collection {
         font-size: clamp(28px, 8vw, 38px);
         line-height: 1.15;
         letter-spacing: -1px;

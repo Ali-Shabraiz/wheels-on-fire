@@ -102,7 +102,7 @@ function displayCarCards(data, base = '../') {
             str +=`</div>
             <div class="flex-box">
                 <strong>${car.price.toLocaleString("en-US")}</strong>
-                <button onclick="window.open('${base}carDetail/index.html?id=${car.id}')" class="fa fa-arrow-right"></button>
+                <button type="button" onclick="window.open('${base}carDetail/index.html?id=${car.id}')" class="fa fa-arrow-right" aria-label="View ${car.name}"></button>
             </div>
         `;
         cardItem.innerHTML = str;
