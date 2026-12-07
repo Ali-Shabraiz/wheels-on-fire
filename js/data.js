@@ -35,8 +35,64 @@ const carsData = [
         imgAlt: 'Bugatti Divo',
         featured: true
     },
-    {
+       {
         id: 2,
+        name: 'Ferrari 488 GTB',
+        make: 'Ferrari',
+        yearMade: 2018,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'car-Ferrari-488-GTB-Red.webp'
+            },
+            {
+                code: '#f2c400',
+                name: 'Yellow',
+                img: 'car-Ferrari-488-GTB-Yellow.jpg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'car-Ferrari-488-GTB-White.jpg'
+            },
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'car-Ferrari-488-GTB-Blue.jpg'
+            },
+            {
+                code: '#00a9c7',
+                name: 'Turquoise',
+                img: 'car-Ferrari-488-GTB-Turquoise.jpg'
+            },
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'car-Ferrari-488-GTB-Black.jpg'
+            },
+            {
+                code: '#777',
+                name: 'Silver',
+                img: 'car-Ferrari-488-GTB-Silver.jpg'
+            },
+            {
+                code: '#96745a',
+                name: 'Bronze',
+                img: 'car-Ferrari-488-GTB-Bronze.jpg'
+            }
+        ],
+        fuelCapacity: 3.9,
+        power: 3902,
+        price: 280000,
+        imgSrc: 'car-Ferrari-488-GTB-Red.webp',
+        imgAlt: 'Ferrari 488 GTB',
+        featured: true
+    },
+    {
+        id: 3,
         name: 'Bugatti Divo',
         make: 'Bugatti',
         yearMade: 2025,
@@ -72,7 +128,7 @@ const carsData = [
         featured: false
     },
     {
-        id: 3,
+        id: 4,
         name: 'Bugatti Chiron Super Sport',
         make: 'Bugatti',
         yearMade: 2024,
@@ -106,21 +162,6 @@ const carsData = [
         imgSrc: 'car-BMW-M4-Silver.webp',
         imgAlt: 'Bugatti Chiron Super Sport',
         featured: true
-    },
-    {
-        id: 4,
-        name: 'La Ferrari',
-        make: 'Ferrari',
-        yearMade: 2023,
-        transmission: 'Automatic',
-        fuel: 'petrol',
-        color: 'Red',
-        fuelCapacity: 6.3,
-        power: 6262,
-        price: 4500000,
-        imgSrc: 'car-Ferrari-La-Ferrari-Red.webp',
-        imgAlt: 'La Ferrari',
-        featured: false
     },
     {
         id: 5,
@@ -337,5 +378,20 @@ const carsData = [
         imgSrc: 'car-Lamborghini-Revuelto-White.webp',
         imgAlt: 'Lamborghini Revuelto',
         featured: false
-    }
+    },
+     {
+        id: 16,
+        name: 'La Ferrari',
+        make: 'Ferrari',
+        yearMade: 2023,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: 'Red',
+        fuelCapacity: 6.3,
+        power: 6262,
+        price: 4500000,
+        imgSrc: 'car-Ferrari-La-Ferrari-Red.webp',
+        imgAlt: 'La Ferrari',
+        featured: false
+    },
 ];

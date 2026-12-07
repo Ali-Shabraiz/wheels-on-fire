@@ -86,7 +86,7 @@ function displayCarCards(data, base = '../') {
                 ${car.power}CC
             </div>
             <div class="colorBox">`
-                var count = -1;
+                var count = 0;
                 console.log(car.color)
                 car.color.forEach(clr => {
                     console.log(clr)
@@ -136,7 +136,7 @@ function changeColorOfCar(img,element, id) {
         element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).classList.remove('fixWitdth');
         
         oldColor = color;
-    }, 600);
+    }, 800);
 }
 function initInventoryFilters() {
     const form = document.getElementById('inventory-filters');
