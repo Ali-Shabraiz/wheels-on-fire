@@ -51,6 +51,16 @@ textarea:focus {
 
 .contact-section-title {
     color: var(--blk);
+    text-transform: none;
+    letter-spacing: -2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.contact-section-title::after {
+    display: none;
 }
 .carDetail{
     overflow: hidden;
