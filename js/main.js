@@ -86,8 +86,10 @@ function displayCarCards(data, base = '../') {
                 ${car.power}CC
             </div>
             <div class="colorBox">`
-                var count = 0;
+                var count = -1;
+                console.log(car.color)
                 car.color.forEach(clr => {
+                    console.log(clr)
                     if(!count){
                         str += `<span class="active" data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
                     } else
