@@ -1191,7 +1191,7 @@ footer .content form input {
     flex-direction: column;
     gap: 10px;
 }
-.achievements .item:has(h4),
+.achievements .item:has(h3),
 .whyUs .item:has(span.icon),
 .servicesGrid .item:has(span.icon) {
     display: flex;
@@ -1243,7 +1243,7 @@ footer .content form input {
     box-shadow: none;
 
 }
-.achievements .item h4{
+.achievements .item h3{
     font-size: 2em;
 }
 .achievements .item p{
@@ -1927,9 +1927,9 @@ footer .content form input {
         line-height: 1.65;
     }
 
-    .aboutUs .content h1,
-    .motivation + h1,
-    .whyUs + h1,
+    .aboutUs .content h2.latest-collection,
+    .motivation + h2.latest-collection,
+    .whyUs + h2.latest-collection,
     h1.padding-20,
     h2.latest-collection {
         font-size: clamp(28px, 8vw, 38px);
