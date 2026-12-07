@@ -31,7 +31,7 @@ const carsData = [
         fuelCapacity: 8.0,
         power: 7993,
         price: 8500000,
-        imgSrc: 'car-red.jpg',
+        imgSrc: 'car_6tkwb56tkwb56tkw.webp',
         imgAlt: 'Bugatti Divo',
         featured: true
     },
@@ -67,7 +67,7 @@ const carsData = [
         fuelCapacity: 8.0,
         power: 7993,
         price: 8500000,
-        imgSrc: 'car-Bugatti-Divo-White.jpg',
+        imgSrc: 'car_6tkwb56tkwb56tkw.webp',
         imgAlt: 'Bugatti Divo',
         featured: false
     },
@@ -103,7 +103,7 @@ const carsData = [
         fuelCapacity: 8.0,
         power: 7993,
         price: 3900000,
-        imgSrc: 'car-Bugatti-Chiron-White.jpg',
+        imgSrc: 'car_dul45hdul45hdul4.webp',
         imgAlt: 'Bugatti Chiron Super Sport',
         featured: true
     },
@@ -118,7 +118,7 @@ const carsData = [
         fuelCapacity: 6.3,
         power: 6262,
         price: 4500000,
-        imgSrc: 'car-Ferrari-La-Ferrari-Red.jpg',
+        imgSrc: 'car_hh37iqhh37iqhh37.webp',
         imgAlt: 'La Ferrari',
         featured: false
     },
@@ -133,7 +133,7 @@ const carsData = [
         fuelCapacity: 4.0,
         power: 3982,
         price: 185000,
-        imgSrc: 'car-Mercedes-Benz-G63-Black.png',
+        imgSrc: 'mercedes.webp',
         imgAlt: 'Mercedes-AMG G 63',
         featured: false
     },
@@ -148,7 +148,7 @@ const carsData = [
         fuelCapacity: 6.6,
         power: 6592,
         price: 210000,
-        imgSrc: 'car-Rolls-Royce-Wraith-Black.jpg',
+        imgSrc: 'car_y3dzd6y3dzd6y3dz.webp',
         imgAlt: 'Rolls-Royce Wraith Black',
         featured: false
     },
@@ -163,7 +163,7 @@ const carsData = [
         fuelCapacity: 6.75,
         power: 6749,
         price: 380000,
-        imgSrc: 'car-Rolls-Royce-Cullinan-Blue.jpg',
+        imgSrc: 'car_y7qbpuy7qbpuy7qb.webp',
         imgAlt: 'Rolls-Royce Cullinan',
         featured: false
     },
@@ -199,7 +199,7 @@ const carsData = [
         fuelCapacity: 3.0,
         power: 2993,
         price: 85000,
-        imgSrc: 'car-BMW-M8-Silver.jpg',
+        imgSrc: 'car_hvhesahvhesahvhe.webp',
         imgAlt: 'BMW M8',
         featured: true
     },
@@ -235,7 +235,7 @@ const carsData = [
         fuelCapacity: 4.0,
         power: 3996,
         price: 450000,
-        imgSrc: 'car-Porsche-911-GT3-RS-Silver.jpg',
+        imgSrc: 'car_gdr434gdr434gdr4.webp',
         imgAlt: 'Porsche 911 GT3 RS',
         featured: false
     },
@@ -254,7 +254,7 @@ const carsData = [
         fuelCapacity: 4.0,
         power: 3996,
         price: 130000,
-        imgSrc: 'car-Audi-RS6-Avant-Silver.jpg',
+        imgSrc: 'car_6f41t46f41t46f41.webp',
         imgAlt: 'Audi RS6 Avant',
         featured: false
     },
@@ -269,7 +269,7 @@ const carsData = [
         fuelCapacity: 3.9,
         power: 3902,
         price: 320000,
-        imgSrc: 'car-Ferrari-F8-Tributo-Red.jpg',
+        imgSrc: 'car_v1dxfiv1dxfiv1dx.webp',
         imgAlt: 'Ferrari F8 Tributo',
         featured: false
     },
@@ -284,7 +284,7 @@ const carsData = [
         fuelCapacity: 8.0,
         power: 7993,
         price: 4600000,
-        imgSrc: 'car-Bugatti-Tourbillon-Blue.jpg',
+        imgSrc: 'car_8h7l3h8h7l3h8h7l.webp',
         imgAlt: 'Bugatti Tourbillon',
         featured: false
     },
@@ -299,7 +299,7 @@ const carsData = [
         fuelCapacity: 6.6,
         power: 6592,
         price: 195000,
-        imgSrc: 'car-Rolls-Royce-Wraith-White.jpg',
+        imgSrc: 'car_y7qbpuy7qbpuy7qb.webp',
         imgAlt: 'Rolls-Royce Wraith White',
         featured: false
     },
@@ -318,7 +318,7 @@ const carsData = [
         fuelCapacity: 3.0,
         power: 2993,
         price: 82000,
-        imgSrc: 'car-BMW-M4-White.jpg',
+        imgSrc: 'car_qxv0smqxv0smqxv0.webp',
         imgAlt: 'BMW M4',
         featured: true
     },
@@ -334,7 +334,7 @@ const carsData = [
         fuelCapacity: 6.5,
         power: 6498,
         price: 750000,
-        imgSrc: 'car-Lamborghini-Revuelto-White.jpg',
+        imgSrc: 'car_6sf6x76sf6x76sf6.webp',
         imgAlt: 'Lamborghini Revuelto',
         featured: false
     }
