@@ -27,17 +27,17 @@
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="../about/index.html">About Us</a></li>
                     <li><a href="../inventory/index.html">Inventory</a></li>
-                    <li><a href="../services/index.html">Services</a></li>  
-                            
+                    <li><a href="../services/index.html">Services</a></li>
+
                     <li class="active"><a href="../contact/index.html">Contact</a></li>
                 </ul>
                 <div class="buttons">
-                    <span class="fa fa-search"></span>
+                    <span class="fa fa-search" aria-hidden="true"></span>
                     <!-- <form action="#">
                         <input type="text" placeholder="Search Here...">
                         <button>Search</button>
                     </form> -->
-                    <button>Book a test Drive</button>
+                    <button type="button">Book a test Drive</button>
                 </div>
             </nav>
         </header>
@@ -48,19 +48,19 @@
                 </h1>
                 <p>Experience raw precision up close.  <br>Reserve a private viewing and take the wheel. </p>
                 <div class="buttons">
-                    <button class="primaryColorButton" onclick="window.open('../inventory/index.html')">Explore our Cars <span class="fa fa-arrow-right"></span></button>
-                    <button><span class="fa fa-play"></span> Watch Intro</button>
+                    <button type="button" class="primaryColorButton" onclick="window.open('../inventory/index.html')">Explore our Cars <span class="fa fa-arrow-right" aria-hidden="true"></span></button>
+                    <button type="button"><span class="fa fa-play" aria-hidden="true"></span> Watch Intro</button>
                 </div>
             </div>
         </section>
     </div>
     <h2 class="padding-20">Contact Details</h2>
-    <h1 class="padding-20" style="color: var(--blk);">Get Touch with us</h1>
+    <h1 class="padding-20 contact-section-title">Get Touch with us</h1>
     <div class="contactDetails">
         <a class="item" href="tel:+923233135017">
             <span class="icon fa fa-phone"></span>
             <div class="content">
-                Call us <br> +92 323 31305017 <br> <span class="light">Mon - Sat , 9AM - 9PM</span>
+                Call&nbsp;us <br> +92&nbsp;323&nbsp;31305017 <br> <span class="light">Mon&nbsp;&#8209;&nbsp;Sat&nbsp;,&nbsp;9AM&nbsp;&#8209;&nbsp;9PM</span>
             </div>
         </a>
         <a class="item" href="mailto:info@wheelsonfire.com">
@@ -84,11 +84,12 @@
         </a>
     </div>
     <h2 class="padding-20">Contact us</h2>
-    <h1 class="padding-20" style="color: var(--blk);">We are here to help you</h1>
+    <h1 class="padding-20 contact-section-title">We are here to help you</h1>
     <div class="imageAndForm padding-20">
         <div class="contactform padding-20">
             <h3>Message Us</h3>
             <fieldset>
+                <legend class="sr-only">Primary contact details</legend>
                 <span class="col">
                     <label for="Name">Name: *</label>
                     <input type="text" id="Name" placeholder="Enter Name" required>
@@ -99,30 +100,33 @@
                 </span>
             </fieldset>
             <fieldset>
+                <legend class="sr-only">Phone and subject</legend>
                 <span class="col">
                     <label for="PhoneNumber">Phone Number: *</label>
                     <input type="text" id="PhoneNumber" placeholder="+92 3xx xxxxxxx" required>
                 </span>
                 <span class="col">
                     <label for="Subject">Subject: *</label>
-                    <input type="email" id="Subject" placeholder="Subject" required>
+                    <input type="text" id="Subject" placeholder="Subject" required>
                 </span>
             </fieldset>
 
-            <textarea  placeholder="Write Message Here..."></textarea>
-            <button class="primaryColorButton"><span class="fa fa-paper-plane"></span> Send Message</button>
+            <label class="sr-only" for="Message">Message</label>
+            <textarea id="Message" placeholder="Write Message Here..."></textarea>
+            <button type="submit" class="primaryColorButton"><span class="fa fa-paper-plane" aria-hidden="true"></span> Send Message</button>
         </div>
         <img src="../assets/site/showroom - Copy.jpg"  alt="Showroom view">
     </div>
     <h2 class="padding-20">Visit Us</h2>
-    <h1 class="padding-20" style="color: var(--blk);">Find our on Google Maps</h1>
+    <h1 class="padding-20 contact-section-title">Find our on Google Maps</h1>
     <iframe class="padding-20"
+        title="Bahria University Islamabad Campus location"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.7432094668284!2d73.02624967555336!3d33.715593035431574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbef8c137888d%3A0xc3ccfd031ad14ba6!2sBahria%20University%20-%20Islamabad%20Campus!5e0!3m2!1sen!2s!4v1795449921815!5m2!1sen!2s"
-        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        width="600" height="450" allowfullscreen="" loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <section class="faq-section">
         <h2>Frequently Asked Questions</h2>
-        <h2 style="color: var(--blk);">Everything You Need to Know</h2>
+        <h2 class="contact-section-title">Everything You Need to Know</h2>
         <div class="faq-list">
             <details>
                 <summary>Can I schedule a private car viewing?</summary>
@@ -149,8 +153,8 @@
     <footer>
         <ul class="content">
             <li>
-                <img src="../assets/site/logo.png" height="100" alt="">
-                <p>Curating a legacy of elite performance and bespoke luxury. 
+                <img src="../assets/site/logo.png" height="100" alt="Wheels on Fire logo">
+                <p>Curating a legacy of elite performance and bespoke luxury.
                     From track-inspired engineering to private collections,
                     we connect discerning enthusiasts with the world's most exceptional automotive masterpieces.</p>
                 <br>
@@ -193,8 +197,8 @@
                 </ul>
                 <h3>Subscribe to Our NewsLetter</h3>
                 <form action="#">
-                    <input type="text" placeholder="Enter your Email Address">
-                    <button class="primaryColorButton">Subscribe</button>
+                    <input type="email" placeholder="Enter your Email Address" aria-label="Email address">
+                    <button type="submit" class="primaryColorButton">Subscribe</button>
                 </form>
             </li>
         </ul>
