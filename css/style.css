@@ -27,6 +27,18 @@ body {
     background-color: var(--wte);
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 input:focus,
 textarea:focus {
     border-color: var(--silver);
@@ -659,6 +671,25 @@ nav .buttons button {
     padding: 5px 20px;
 }
 
+.latest-collection {
+    color: var(--blk);
+    text-transform: none;
+    font-size: 2em;
+    font-weight: 500;
+    letter-spacing: -2px;
+    margin-top: 0;
+}
+
+.latest-collection::after {
+    content: none;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .contactDetails .item,
 .freturedProducts .item {
     position: relative;
@@ -715,12 +746,72 @@ nav .buttons button {
 
 
 .freturedProducts .item img {
-    width: 100%;
+    /* width: 100%; */
+    /* aspect-ratio: 3 / 2; */
     background-color: var(--silver);
     /* background-color: #D1D5DB; */
     border-radius: 10px;
     position: relative;
 }
+.freturedProducts .item .colorBox{
+    display: flex;
+    gap: 15px;
+    padding: 10px 0;
+}
+.freturedProducts .item .colorBox::before{
+    content: 'Colors: ';
+    color: var(--blk);
+    opacity: 0.6;
+}
+.freturedProducts .item .colorBox span{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 2px var(--blk));
+    background-color: var(--clr);
+}
+.freturedProducts .item .colorBox span.active{
+
+    outline-offset: 3px;
+    outline: 2px solid var(--clr);
+
+}
+.imageContainer{
+            width: 1fr;
+            aspect-ratio: 3 / 2;
+            /* height: 300px; */
+            position: relative;
+            /* border: 2px solid black; */
+        }
+        
+        .imageContainer .img ,
+        .imageContainer .img  img{
+            /* width: 310px; */
+            /* width: ; */
+            width: 100%;
+            /* aspect-ratio: 3 / 2; */
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+            /* transition: 0.5s; */
+            bottom: 0;
+            /* right: 0; */
+            /* height: 300px; */
+        }
+        .fixWitdth{
+            width: var(--w) ;
+        }
+        img.fixWitdth{
+            width: var(--w) !important;
+        }
+        .imageContainer.animate .img:nth-child(2){
+            animation: removed 0.5s 0.1s ease forwards;
+        }
+        @keyframes removed {
+            100%{
+                width: 0;
+            }
+        }
 
 /* .freturedProducts .item img::after, */
 /* .freturedProducts .item img::before{
@@ -1703,7 +1794,8 @@ footer .content form input {
         gap: 10px;
     }
 
-    h1.padding-20 {
+    h1.padding-20,
+    h2.latest-collection {
         padding-top: 10px;
         padding-bottom: 15px;
         font-size: clamp(28px, 8vw, 38px);
@@ -1838,7 +1930,8 @@ footer .content form input {
     .aboutUs .content h1,
     .motivation + h1,
     .whyUs + h1,
-    h1.padding-20 {
+    h1.padding-20,
+    h2.latest-collection {
         font-size: clamp(28px, 8vw, 38px);
         line-height: 1.15;
         letter-spacing: -1px;

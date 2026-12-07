@@ -37,7 +37,7 @@
                         <input type="text" placeholder="Search Here...">
                         <button>Search</button>
                     </form> -->
-                    <button>Book a Test Drive</button>
+                    <button type="button">Book a Test Drive</button>
                 </div>
             </nav>
         </header>
@@ -48,14 +48,15 @@
                 </h1>
                 <p>Hand-selected performance icons, bespoke specifications, <br>private appointments—curated for drivers who refuse the ordinary</p>
                 <div class="buttons">
-                    <button class="primaryColorButton"onclick="window.open('./inventory/index.html')">Explore Collection <span class="fa fa-arrow-right"></span></button>
-                    <button><span class="fa fa-play"></span> Watch Intro</button>
+                    <button type="button" class="primaryColorButton" onclick="window.open('./inventory/index.html')">Explore Collection <span class="fa fa-arrow-right"></span></button>
+                    <button type="button"><span class="fa fa-play"></span> Watch Intro</button>
                 </div>
             </div>
         </section>
     </div>
-    <h2 class="padding-20">Featured Vechicles</h2>
-    <h1 class="padding-20" style="color: var(--blk);">See our lastest collection</h1>
+    <main>
+    <h2 class="padding-20">Featured Vehicles</h2>
+    <h2 class="padding-20 latest-collection">See our latest collection</h2>
     <div class="padding-20 freturedProducts" id="cardContainer">
         <div class="item">
             <img src="./assets/cars/car-Bugatti-Chiron-White.jpg" alt="Bugatti Chiron Super Sport">
@@ -72,7 +73,7 @@
             </div>
             <div class="flex-box">
                 <strong>3,900,000</strong>
-                <button class="fa fa-arrow-right"></button>
+                <button type="button" class="fa fa-arrow-right" aria-label="View Bugatti Chiron"></button>
             </div>
         </div>
         <div class="item">
@@ -90,7 +91,7 @@
             </div>
              <div class="flex-box">
                 <strong>195,000</strong>
-                <button class="fa fa-arrow-right"></button>
+                <button type="button" class="fa fa-arrow-right" aria-label="View Rolls-Royce Wraith"></button>
             </div>
         </div>
         <div class="item">
@@ -108,7 +109,7 @@
             </div>
              <div class="flex-box">
                 <strong>82,000</strong>
-                <button class="fa fa-arrow-right"></button>
+                <button type="button" class="fa fa-arrow-right" aria-label="View BMW M4"></button>
             </div>
         </div>
         <div class="item">
@@ -126,12 +127,12 @@
             </div>
              <div class="flex-box">
                 <strong>750,000</strong>
-                <button class="fa fa-arrow-right"></button>
+                <button type="button" class="fa fa-arrow-right" aria-label="View Lamborghini Revuelto"></button>
             </div>
         </div>
     </div>
     <br><br>
-    <img src="./assets/site/banner.png" width="100%" alt="">
+    <img class="banner" src="./assets/site/banner.png" alt="Banner for Wheels on Fire">
     <br><br>
    
 <section class="whyUs padding-20">
@@ -160,6 +161,7 @@
         <p>Priority maintenance and dedicated support around the clock</p>
     </div>
 </section>
+    </main>
     <footer>
         <ul class="content">
             <li>
@@ -205,8 +207,9 @@
                 </ul>
                 <h3>Subscribe to Our NewsLetter</h3>
                 <form action="#">
-                    <input type="text" placeholder="Enter your Email Address">
-                    <button class="primaryColorButton">Subscribe</button>
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" placeholder="Enter your Email Address" autocomplete="email" required>
+                    <button type="submit" class="primaryColorButton">Subscribe</button>
                 </form>
             </li>
         </ul>

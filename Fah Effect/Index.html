@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            width: 300px;
+            height: 300px;
+            position: relative;
+            /* border: 2px solid black; */
+        }
+        .container .img , img{
+            width: 300px;
+            overflow: hidden;
+            position: absolute;
+            transition: 0.5s;
+            bottom: 0;
+            /* right: 0; */
+            height: 300px;
+        }
+        .container.animate .img:nth-child(2){
+            animation: removed 0.5s ease forwards;
+        }
+        @keyframes removed {
+            100%{
+                width: 0;
+            }
+        }
+        .colorBox{
+            display: flex;
+            gap: 10px;
+        }
+        .colorBox .color{
+            background-color: var(--clr);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+     
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="img">
+            <img src="" alt="" id="newImage">
+        </div>
+        <div class="img">
+            <img src="./car-green.jpg" alt="" id="oldImage">
+        </div>
+    </div>
+    <h1>
+        Select a color
+    </h1>
+    <div class="colorBox">
+        <div class="color" data-clr="red" style="--clr: red" onclick="changeColorOfCar(this)"></div>
+        <div class="color" data-clr="blue" style="--clr: blue" onclick="changeColorOfCar(this)"></div>
+        <div class="color" data-clr="orange" style="--clr: orange" onclick="changeColorOfCar(this)"></div>
+        <div class="color" data-clr="green" style="--clr: green" onclick="changeColorOfCar(this)"></div>
+    </div>
+    <script>
+        let oldColor = 'green';
+        function changeColorOfCar(element){
+            const color = element.dataset.clr;
+            document.getElementById('newImage').src = `car-${color}.jpg`;
+            document.getElementById('container').classList.add('animate');
+            setTimeout(() => {
+                document.getElementById('container').classList.remove('animate');
+                document.getElementById('oldImage').src = `car-${color}.jpg`;
+                oldColor = color;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
