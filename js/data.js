@@ -10,28 +10,28 @@ const carsData = [
             {
                 code: '#f00',
                 name: 'Red',
-                img: 'car-red.jpg'
+                img: 'Fah Effect/car-red.jpg'
             },
             {
                 code: '#0000ff',
                 name: 'Blue',
-                img: 'car-blue.jpg'
+                img: 'Fah Effect/car-blue.jpg'
             },
             {
                 code: '#0f0',
                 name: 'Green',
-                img: 'car-green.jpg'
+                img: 'Fah Effect/car-green.jpg'
             },
              {
                 code: '#ff8000',
                 name: 'Orange',
-                img: 'car-orange.jpg'
+                img: 'Fah Effect/car-orange.jpg'
             }
         ],
         fuelCapacity: 8.0,
         power: 7993,
         price: 8500000,
-        imgSrc: 'car-Bugatti-Chiron-Super-Sport-White.webp',
+        imgSrc: '../../Fah Effect/car-red.jpg',
         imgAlt: 'Bugatti Divo',
         featured: false
     },
@@ -100,30 +100,35 @@ const carsData = [
         fuel: 'petrol',
         color: [
             {
-                code: '#f00',
-                name: 'Red',
-                img: 'car-red'
-            },
-            {
-                code: '#00f',
+                code: '#06f',
                 name: 'Blue',
-                img: 'car-blue'
+                img: 'assets/New cars/car-Bugatti-Divo-Blue.jpeg'
             },
             {
-                code: '#0f0',
-                name: 'Green',
-                img: 'car-green'
+                code: '#ff69b4',
+                name: 'Pink',
+                img: 'assets/New cars/car-Bugatti-Divo-pink.jpeg'
             },
-             {
-                code: '#ff8000',
-                name: 'Orange',
-                img: 'car-orange'
+            {
+                code: '#800080',
+                name: 'Purple',
+                img: 'assets/New cars/car-Bugatti-Divo-Purple.jpeg'
+            },
+            {
+                code: '#c0c0c0',
+                name: 'Silver',
+                img: 'assets/New cars/car-Bugatti-Divo-silver.jpeg'
+            },
+            {
+                code: '#87ceeb',
+                name: 'Sky Blue',
+                img: 'assets/New cars/car-Bugatti-Divo-SkyBlue.jpeg'
             }
         ],
         fuelCapacity: 8.0,
         power: 7993,
         price: 8500000,
-        imgSrc: 'car-Bugatti-Chiron-Super-Sport-White.webp',
+        imgSrc: '../New cars/car-Bugatti-Divo-Blue.jpeg',
         imgAlt: 'Bugatti Divo',
         featured: false
     },
@@ -138,28 +143,23 @@ const carsData = [
             {
                 code: '#f00',
                 name: 'Red',
-                img: 'car-red'
+                img: 'assets/New cars/car-Bugatti-Chiron-Super-Sport-Red.jpeg'
             },
             {
-                code: '#00f',
+                code: '#06f',
                 name: 'Blue',
-                img: 'car-blue'
+                img: 'assets/New cars/car-Bugatti-Chiron-Super-Sport-Blue.jpeg'
             },
             {
-                code: '#0f0',
-                name: 'Green',
-                img: 'car-green'
-            },
-             {
-                code: '#ff8000',
-                name: 'Orange',
-                img: 'car-orange'
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Bugatti-Chiron-Super-Sport-White.webp'
             }
         ],
         fuelCapacity: 8.0,
         power: 7993,
         price: 3900000,
-        imgSrc: 'car-BMW-M4-Silver.webp',
+        imgSrc: '../New cars/car-Bugatti-Chiron-Super-Sport-Red.jpeg',
         imgAlt: 'Bugatti Chiron Super Sport',
         featured: true
     },
@@ -170,11 +170,27 @@ const carsData = [
         yearMade: 2024,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'Black',
+        color: [
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-Mercedes-Benz-G63-Black.jpeg'
+            },
+            {
+                code: '#008000',
+                name: 'Green',
+                img: 'assets/New cars/car-Mercedes-Benz-G63-Green.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-Mercedes-Benz-G63-Red.jpeg'
+            }
+        ],
         fuelCapacity: 4.0,
         power: 3982,
         price: 185000,
-        imgSrc: 'car-Mercedes-Benz-G63-Black.webp',
+        imgSrc: '../New cars/car-Mercedes-Benz-G63-Black.jpeg',
         imgAlt: 'Mercedes-AMG G 63',
         featured: false
     },
@@ -200,11 +216,37 @@ const carsData = [
         yearMade: 2025,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'Blue',
+        color: [
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-Rolls-Royce-Cullinan-black.jpeg'
+            },
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-Rolls-Royce-Cullinan-blue.jpeg'
+            },
+            {
+                code: '#008000',
+                name: 'Green',
+                img: 'assets/New cars/car-Rolls-Royce-Cullinan-Green.jpeg'
+            },
+            {
+                code: '#fffff0',
+                name: 'Ivory',
+                img: 'assets/New cars/car-Rolls-Royce-Cullinan-Ivory.jpg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Rolls-Royce-Cullinan-White.jpg'
+            }
+        ],
         fuelCapacity: 6.75,
         power: 6749,
         price: 380000,
-        imgSrc: 'car-Rolls-Royce-Cullinan-Blue.webp',
+        imgSrc: '../New cars/car-Rolls-Royce-Cullinan-black.jpeg',
         imgAlt: 'Rolls-Royce Cullinan',
         featured: false
     },
@@ -217,30 +259,35 @@ const carsData = [
         fuel: 'petrol',
         color: [
             {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-BMW-M8-Black.png'
+            },
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-BMW-M8-Blue.jpeg'
+            },
+            {
+                code: '#d4af37',
+                name: 'Golden',
+                img: 'assets/New cars/car-BMW-M8-golden.jpeg'
+            },
+            {
+                code: '#008000',
+                name: 'Green',
+                img: 'assets/New cars/car-BMW-M8-Green.jpeg'
+            },
+            {
                 code: '#f00',
                 name: 'Red',
-                img: 'car-red'
-            },
-            {
-                code: '#00f',
-                name: 'Blue',
-                img: 'car-blue'
-            },
-            {
-                code: '#0f0',
-                name: 'Green',
-                img: 'car-green'
-            },
-             {
-                code: '#ff8000',
-                name: 'Orange',
-                img: 'car-orange'
+                img: 'assets/New cars/car-BMW-M8-red.jpeg'
             }
         ],
         fuelCapacity: 3.0,
         power: 2993,
         price: 85000,
-        imgSrc: 'car-BMW-M8-Silver.webp',
+        imgSrc: '../New cars/car-BMW-M8-Black.png',
         imgAlt: 'BMW M8',
         featured: true
     },
@@ -253,30 +300,35 @@ const carsData = [
         fuel: 'petrol',
         color: [
             {
+                code: '#008000',
+                name: 'Green',
+                img: 'assets/New cars/car-Porsche-911-GT3-RS-Green.jpeg'
+            },
+            {
                 code: '#f00',
                 name: 'Red',
-                img: 'car-red'
+                img: 'assets/New cars/car-Porsche-911-GT3-RS-Red.jpeg'
             },
             {
-                code: '#00f',
-                name: 'Blue',
-                img: 'car-blue'
+                code: '#c0c0c0',
+                name: 'Silver',
+                img: 'assets/New cars/car-Porsche-911-GT3-RS-Silver.jpeg'
             },
             {
-                code: '#0f0',
-                name: 'Green',
-                img: 'car-green'
+                code: '#87ceeb',
+                name: 'Sky Blue',
+                img: 'assets/New cars/car-Porsche-911-GT3-RS-skyblue.jpeg'
             },
-             {
-                code: '#ff8000',
-                name: 'Orange',
-                img: 'car-orange'
+            {
+                code: '#ff0',
+                name: 'Yellow',
+                img: 'assets/New cars/car-Porsche-911-GT3-RS-Yellow.jpeg'
             }
         ],
         fuelCapacity: 4.0,
         power: 3996,
         price: 450000,
-        imgSrc: 'car-Porsche-911-GT3-RS-Silver.webp',
+        imgSrc: '../New cars/car-Porsche-911-GT3-RS-Green.jpeg',
         imgAlt: 'Porsche 911 GT3 RS',
         featured: false
     },
@@ -287,15 +339,32 @@ const carsData = [
         yearMade: 2026,
         transmission: 'Automatic',
         fuel: 'hybrid',
-        color: [{
-            code: 'silver',
-            name: 'Silver',
-            img: 'car-Audi-RS6-Avant-Silver.jpg'
-        }],
+        color: [
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-Audi-RS6-Avant-blue.jpeg'
+            },
+            {
+                code: '#008000',
+                name: 'Green',
+                img: 'assets/New cars/car-Audi-RS6-Avant-Green.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-Audi-RS6-Avant-Red.jpeg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Audi-RS6-Avant-White.jpeg'
+            }
+        ],
         fuelCapacity: 4.0,
         power: 3996,
         price: 130000,
-        imgSrc: 'car-Audi-RS6-Avant-Silver.webp',
+        imgSrc: '../New cars/car-Audi-RS6-Avant-blue.jpeg',
         imgAlt: 'Audi RS6 Avant',
         featured: false
     },
@@ -352,14 +421,14 @@ const carsData = [
         transmission: 'Automatic',
         fuel: 'petrol',
          color: [{
-            code: 'white',
-            name: 'White',
-            img: 'car-BMW-M4-White.jpg'
+            code: '#c0c0c0',
+            name: 'Silver',
+            img: 'car-BMW-M4-Silver.webp'
         }],
         fuelCapacity: 3.0,
         power: 2993,
         price: 82000,
-        imgSrc: 'car-BMW-M4-White.webp',
+        imgSrc: 'car-BMW-M4-Silver.webp',
         imgAlt: 'BMW M4',
         featured: true
     },
@@ -386,12 +455,139 @@ const carsData = [
         yearMade: 2023,
         transmission: 'Automatic',
         fuel: 'petrol',
-        color: 'Red',
+        color: [
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-Ferrari-La-Ferrari-Red.webp'
+            },
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-Ferrari-La-Ferrari-Blue.jpeg'
+            },
+            {
+                code: '#d4af37',
+                name: 'Golden',
+                img: 'assets/New cars/car-Ferrari-La-Ferrari-golden.jpeg'
+            },
+            {
+                code: '#87ceeb',
+                name: 'Sky Blue',
+                img: 'assets/New cars/car-Ferrari-La-Ferrari-Skyblue.jpeg'
+            },
+            {
+                code: '#ff0',
+                name: 'Yellow',
+                img: 'assets/New cars/car-Ferrari-La-Ferrari-yellow.jpeg'
+            }
+        ],
         fuelCapacity: 6.3,
         power: 6262,
         price: 4500000,
-        imgSrc: 'car-Ferrari-La-Ferrari-Red.webp',
+        imgSrc: '../New cars/car-Ferrari-La-Ferrari-Red.webp',
         imgAlt: 'La Ferrari',
+        featured: false
+    },
+    {
+        id: 17,
+        name: 'BMW i7',
+        make: 'BMW',
+        yearMade: 2024,
+        transmission: 'Automatic',
+        fuel: 'electric',
+        color: [
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-BMW-i7-blue.jpeg'
+            },
+            {
+                code: '#d4af37',
+                name: 'Golden',
+                img: 'assets/New cars/car-BMW-i7-golden.jpeg'
+            },
+            {
+                code: '#808080',
+                name: 'Grey',
+                img: 'assets/New cars/car-BMW-i7-grey.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-BMW-i7-Red.jpeg'
+            }
+        ],
+        fuelCapacity: 101.7,
+        fuelCapacityUnit: 'kWh',
+        fuelCapacityLabel: 'Battery capacity',
+        power: 536,
+        powerUnit: 'hp',
+        price: 105000,
+        imgSrc: '../New cars/car-BMW-i7-blue.jpeg',
+        imgAlt: 'BMW i7',
+        featured: false
+    },
+    {
+        id: 18,
+        name: 'Suzuki Mehran',
+        make: 'Suzuki',
+        yearMade: 2019,
+        transmission: 'Manual',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-Suzuki-Mehran-Blue.jpeg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Suzuki-Mehran-White.jpeg'
+            }
+        ],
+        fuelCapacity: 0.8,
+        power: 796,
+        price: 6500,
+        imgSrc: '../New cars/car-Suzuki-Mehran-Blue.jpeg',
+        imgAlt: 'Suzuki Mehran',
+        featured: false
+    },
+    {
+        id: 19,
+        name: 'Toyota Mark X',
+        make: 'Toyota',
+        yearMade: 2019,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-Toyota-Mark X-Black.jpeg'
+            },
+            {
+                code: '#808080',
+                name: 'Grey',
+                img: 'assets/New cars/car-Toyota-Mark X-Grey.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-Toyota-Mark X-Red.jpeg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Toyota-Mark X-White.jpeg'
+            }
+        ],
+        fuelCapacity: 2.5,
+        power: 2499,
+        price: 25000,
+        imgSrc: '../New cars/car-Toyota-Mark X-Black.jpeg',
+        imgAlt: 'Toyota Mark X',
         featured: false
     },
 ];

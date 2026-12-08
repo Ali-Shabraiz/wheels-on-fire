@@ -81,9 +81,9 @@ function displayCarCards(data, base = '../') {
                 <span class="fa fa-gears"></span>
                 ${car.transmission}
                 <span class="fa fa-gas-pump"></span>
-                ${car.fuelCapacity}L
+                ${car.fuelCapacity} ${car.fuelCapacityUnit || 'L'}
                 <span class="fa fa-gauge-high"></span>
-                ${car.power}CC
+                ${car.power} ${car.powerUnit || 'CC'}
             </div>
             <div class="colorBox">`
                 var count = 0;
@@ -111,32 +111,31 @@ var base = (window.location.pathname.includes('/cardetail/') || document.body.cl
     ? '../'
     : './';
 function changeColorOfCar(img,element, id) {
-    let oldColor;
-    const color = element.dataset.clr;
-    const imagePath = `${base}assets/cars/${img}`;
+    const imagePath = img.startsWith('assets/') || img.startsWith('Fah Effect/')
+        ? `${base}${img}`
+        : `${base}assets/cars/${img}`;
+    const imageContainer = document.getElementById(`imageContainer-${id}`);
+    const newImage = imageContainer.querySelector('.newImage');
+    const oldImage = imageContainer.querySelector('.oldImage');
+    const newImageBox = imageContainer.querySelector('.newImageBox');
+    const oldImageBox = imageContainer.querySelector('.oldImageBox');
+    const width = imageContainer.querySelector('.img').getBoundingClientRect().width;
 
     element.parentElement.querySelector('.active').classList.remove('active');
-    element.classList.add('active')
-    const width = (element.parentElement.parentElement.querySelector('.img').getBoundingClientRect().width);
-    // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).classList.add('fixWitdth');
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = width+'px';
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = width+'px';
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).classList.add('fixWitdth');
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.add('fixWitdth');
-    // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.setProperty('--w', `${width}px`);
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).style.setProperty('--w', `${width}px`);
-    element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).style.setProperty('--w', `${width}px`);
-    document.querySelector(`#imageContainer-${id} .newImage`).src = imagePath;
-    document.querySelector(`#imageContainer-${id}`).classList.add('animate');
+    element.classList.add('active');
+    newImage.style.width = `${width}px`;
+    oldImage.style.width = `${width}px`;
+    oldImageBox.classList.add('fixWitdth');
+    newImageBox.classList.add('fixWitdth');
+    oldImageBox.style.setProperty('--w', `${width}px`);
+    newImageBox.style.setProperty('--w', `${width}px`);
+    newImage.src = imagePath;
+    imageContainer.classList.add('animate');
     setTimeout(() => {
-        document.querySelector(`#imageContainer-${id}`).classList.remove('animate');
-        document.querySelector(`#imageContainer-${id} .oldImage`).src = imagePath;
-        // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = '100%';
-        // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = '100%';
-        element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.remove('fixWitdth');
-        element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).classList.remove('fixWitdth');
-        
-        oldColor = color;
+        imageContainer.classList.remove('animate');
+        oldImage.src = imagePath;
+        newImageBox.classList.remove('fixWitdth');
+        oldImageBox.classList.remove('fixWitdth');
     }, 800);
 }
 function initInventoryFilters() {
@@ -195,8 +194,8 @@ function initCarDetail() {
         document.getElementById(id).textContent = value;
     };
     const fuel = car.fuel.charAt(0).toUpperCase() + car.fuel.slice(1);
-    const fuelCapacity = `${car.fuelCapacity} L`;
-    const power = `${car.power.toLocaleString('en-US')} cc`;
+    const fuelCapacity = `${car.fuelCapacity} ${car.fuelCapacityUnit || 'L'}`;
+    const power = `${car.power.toLocaleString('en-US')} ${car.powerUnit || 'cc'}`;
     const price = `$${car.price.toLocaleString('en-US')}`;
     const colors = Array.isArray(car.color)
         ? car.color
@@ -211,6 +210,7 @@ function initCarDetail() {
     setText('stat-fuel', fuel);
     setText('stat-capacity', fuelCapacity);
     setText('stat-power', power);
+    document.querySelector('#stat-capacity').parentElement.querySelector('.light').textContent = car.fuelCapacityLabel || 'Fuel capacity';
     setText('stat-year', String(car.yearMade));
     setText('stat-transmission', car.transmission);
     setText('spec-make', car.make);
@@ -219,6 +219,7 @@ function initCarDetail() {
     setText('spec-fuel', fuel);
     setText('spec-capacity', fuelCapacity);
     setText('spec-power', power);
+    document.querySelector('#spec-capacity').parentElement.querySelector('dt').textContent = car.fuelCapacityLabel || 'Fuel capacity';
     setText('spec-transmission', car.transmission);
     setText('spec-price', price);
     setText('spec-color', colors.map(color => color.name).join(', ') || 'Not specified');
