@@ -1,4 +1,4 @@
-document.documentElement.style.setProperty('--bg', `url('../assets/site/home-hero-${Math.ceil(Math.random() * 4)}.png')`);
+document.documentElement.style.setProperty('--bg', `url('../assets/site/home-hero-${Math.ceil(Math.random() * 7)}.png')`);
 
 document.querySelectorAll("nav").forEach((nav) => {
     const menuButton = nav.querySelector(".nav-menu-toggle");
