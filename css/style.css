@@ -1822,6 +1822,7 @@ footer .content form input {
 
     .inventory{
         flex-direction: column;
+        align-items: stretch;
     }
 
     .inventory .filterBar{
