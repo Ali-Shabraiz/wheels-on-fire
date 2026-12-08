@@ -33,7 +33,7 @@ const carsData = [
         price: 8500000,
         imgSrc: 'car-Bugatti-Chiron-Super-Sport-White.webp',
         imgAlt: 'Bugatti Divo',
-        featured: true
+        featured: false
     },
        {
         id: 2,

@@ -11,7 +11,7 @@
         integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Ferrari | Wheels on Fire</title>
+    <title>Car details | Wheels on Fire</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -42,20 +42,25 @@
                 </div>
             </nav>
         </header>
-        <section class="hero-section carDetail">
+        <section class="hero-section carDetail" id="car-detail-hero" hidden>
             <div class="content">
                 <div class="car-detail-heading">
-                    <span class="subtitle">2023 / FERRARI / HYBRID</span>
-                    <h1>La <span>Ferrari</span></h1>
+                    <span class="subtitle" id="car-subtitle"></span>
+                    <h1 id="car-name"></h1>
                     <div class="car-price">
-                        <strong>$4,600,000</strong>
+                        <strong id="car-price"></strong>
                         <span>Available for inquiry</span>
                     </div>
                 </div>
 
-                <img class="car-detail-image"
-                    src="../assets/cars/car-Ferrari-La-Ferrari-Red.webp"
-                    alt="Red La Ferrari">
+                <div class="imageContainer" id="imageContainer">
+                    <div class="img newImageBox">
+                        <img src="" alt="" class="newImage" id="newImage">
+                    </div>
+                    <div class="img oldImageBox">
+                        <img src="" alt="" class="oldImage" id="oldImage">
+                    </div>
+                </div>
 
                 <aside class="propertiesOfCars" aria-label="Vehicle categories">
                     <ul>
@@ -70,10 +75,7 @@
 
                 <div class="colorBox" aria-label="Available exterior colors">
                     <span>Color</span>
-                    <button class="circle active" type="button" style="--clr: #cf0707;" aria-label="Rosso Corsa"></button>
-                    <button class="circle" type="button" style="--clr: #0b0b0b;" aria-label="Black"></button>
-                    <button class="circle" type="button" style="--clr: #f2bf20;" aria-label="Giallo Modena"></button>
-                    <button class="circle" type="button" style="--clr: #143b78;" aria-label="Blu Pozzi"></button>
+                    <div id="car-color-swatches"></div>
                 </div>
 
                 <ul class="carInfoScrollAble" aria-label="Key specifications">
@@ -81,8 +83,8 @@
                         <span class="fa fa-users"></span>
                         <span class="bottom">
                             <span>
-                                <span class="light">Passenger</span><br>
-                                <span class="highLighted">2 Seats</span>
+                                <span class="light">Fuel type</span><br>
+                                <span class="highLighted" id="stat-fuel"></span>
                             </span>
                         </span>
                     </li>
@@ -90,8 +92,8 @@
                         <span class="fa fa-gauge-high"></span>
                         <span class="bottom">
                             <span>
-                                <span class="light">Top speed</span><br>
-                                <span class="highLighted">350 km/h</span>
+                                <span class="light">Fuel capacity</span><br>
+                                <span class="highLighted" id="stat-capacity"></span>
                             </span>
                         </span>
                     </li>
@@ -100,7 +102,7 @@
                         <span class="bottom">
                             <span>
                                 <span class="light">Power</span><br>
-                                <span class="highLighted">949 hp</span>
+                                <span class="highLighted" id="stat-power"></span>
                             </span>
                         </span>
                     </li>
@@ -108,8 +110,8 @@
                         <span class="fa fa-stopwatch"></span>
                         <span class="bottom">
                             <span>
-                                <span class="light">0-100 km/h</span><br>
-                                <span class="highLighted">2.6 Seconds</span>
+                                <span class="light">Year</span><br>
+                                <span class="highLighted" id="stat-year"></span>
                             </span>
                         </span>
                     </li>
@@ -118,7 +120,7 @@
                         <span class="bottom">
                             <span>
                                 <span class="light">Transmission</span><br>
-                                <span class="highLighted">7-Speed DCT</span>
+                                <span class="highLighted" id="stat-transmission"></span>
                             </span>
                         </span>
                     </li>
@@ -127,15 +129,15 @@
         </section>
     </div>
 
-    <main class="car-detail-content">
+    <p id="car-not-found" role="alert" hidden>Car not found. <a href="../inventory/index.html">Browse the inventory</a>.</p>
+
+    <main class="car-detail-content" id="car-detail-content" hidden>
         <section class="detail-overview">
             <div>
                 <span class="detail-eyebrow">Vehicle overview</span>
-                <h2>Engineered for the Extraordinary</h2>
+                <h2 id="overview-heading"></h2>
             </div>
-            <p>La Ferrari combines a naturally aspirated V12 with an advanced HY-KERS hybrid system. Its carbon-fibre
-                structure, active aerodynamics and race-derived controls deliver exceptional speed with precise,
-                responsive handling.</p>
+            <p id="overview-copy"></p>
         </section>
 
         <section class="detail-specs" aria-labelledby="specifications-heading">
@@ -145,36 +147,31 @@
             </div>
             <div class="spec-grid">
                 <dl>
-                    <div><dt>Make</dt><dd>Ferrari</dd></div>
-                    <div><dt>Model</dt><dd>La Ferrari</dd></div>
-                    <div><dt>Year</dt><dd>2023</dd></div>
-                    <div><dt>Body style</dt><dd>Two-door coupe</dd></div>
+                    <div><dt>Make</dt><dd id="spec-make"></dd></div>
+                    <div><dt>Model</dt><dd id="spec-model"></dd></div>
+                    <div><dt>Year</dt><dd id="spec-year"></dd></div>
+                    <div><dt>Fuel type</dt><dd id="spec-fuel"></dd></div>
                 </dl>
                 <dl>
-                    <div><dt>Engine</dt><dd>6.3L V12 + HY-KERS</dd></div>
-                    <div><dt>Displacement</dt><dd>6,262 cc</dd></div>
-                    <div><dt>Drivetrain</dt><dd>Rear-wheel drive</dd></div>
-                    <div><dt>Fuel type</dt><dd>Petrol hybrid</dd></div>
-                </dl>
-                <dl>
-                    <div><dt>Maximum power</dt><dd>949 hp</dd></div>
-                    <div><dt>Maximum torque</dt><dd>900 Nm</dd></div>
-                    <div><dt>Transmission</dt><dd>7-speed automatic</dd></div>
-                    <div><dt>Doors</dt><dd>2</dd></div>
+                    <div><dt>Fuel capacity</dt><dd id="spec-capacity"></dd></div>
+                    <div><dt>Power</dt><dd id="spec-power"></dd></div>
+                    <div><dt>Transmission</dt><dd id="spec-transmission"></dd></div>
+                    <div><dt>Price</dt><dd id="spec-price"></dd></div>
+                    <div><dt>Exterior color</dt><dd id="spec-color"></dd></div>
                 </dl>
             </div>
         </section>
 
         <section class="detail-features">
             <div class="detail-section-heading">
-                <span class="detail-eyebrow">Key highlights</span>
-                <h2>Features &amp; Equipment</h2>
+                <span class="detail-eyebrow">Vehicle summary</span>
+                <h2>At a glance</h2>
             </div>
             <div class="feature-grid">
-                <article><span class="fa fa-wind"></span><h3>Active Aerodynamics</h3><p>Adaptive bodywork balances downforce and low drag at every speed.</p></article>
-                <article><span class="fa fa-layer-group"></span><h3>Carbon Monocoque</h3><p>A rigid lightweight chassis delivers exceptional driver feedback.</p></article>
-                <article><span class="fa fa-shield-halved"></span><h3>Dynamic Control</h3><p>Race-derived stability and traction systems adapt to road conditions.</p></article>
-                <article><span class="fa fa-gem"></span><h3>Bespoke Interior</h3><p>Driver-focused controls and premium materials create a purposeful cabin.</p></article>
+                <article><span class="fa fa-calendar"></span><h3>Model year</h3><p id="summary-year"></p></article>
+                <article><span class="fa fa-gas-pump"></span><h3>Fuel</h3><p id="summary-fuel"></p></article>
+                <article><span class="fa fa-gears"></span><h3>Transmission</h3><p id="summary-transmission"></p></article>
+                <article><span class="fa fa-gauge-high"></span><h3>Engine power</h3><p id="summary-power"></p></article>
             </div>
         </section>
 
@@ -188,6 +185,7 @@
     </main>
 
 
+    <script src="../js/data.js"></script>
     <script src="../js/main.js"></script>
 </body>
 

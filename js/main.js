@@ -87,9 +87,7 @@ function displayCarCards(data, base = '../') {
             </div>
             <div class="colorBox">`
                 var count = 0;
-                console.log(car.color)
-                car.color.forEach(clr => {
-                    console.log(clr)
+                (Array.isArray(car.color) ? car.color : []).forEach(clr => {
                     if(!count){
                         str += `<span class="active" data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
                     } else
@@ -102,17 +100,20 @@ function displayCarCards(data, base = '../') {
             str +=`</div>
             <div class="flex-box">
                 <strong>${car.price.toLocaleString("en-US")}</strong>
-                <button type="button" onclick="window.open('${base}carDetail/index.html?id=${car.id}')" class="fa fa-arrow-right" aria-label="View ${car.name}"></button>
+                <button type="button" onclick="window.open('${base}cardetail/index.html?id=${car.id}')" class="fa fa-arrow-right" aria-label="View ${car.name}"></button>
             </div>
         `;
         cardItem.innerHTML = str;
         container.appendChild(cardItem);
     });
 }
-var base = (document.body.classList.contains('inventoryPage') ? '../' : './');
+var base = (window.location.pathname.includes('/cardetail/') || document.body.classList.contains('inventoryPage'))
+    ? '../'
+    : './';
 function changeColorOfCar(img,element, id) {
-    let oldColor = 'green'
+    let oldColor;
     const color = element.dataset.clr;
+    const imagePath = `${base}${img}`;
 
     element.parentElement.querySelector('.active').classList.remove('active');
     element.classList.add('active')
@@ -125,11 +126,11 @@ function changeColorOfCar(img,element, id) {
     // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.setProperty('--w', `${width}px`);
     element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImageBox`).style.setProperty('--w', `${width}px`);
     element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).style.setProperty('--w', `${width}px`);
-    document.querySelector(`#imageContainer-${id} .newImage`).src = `${base}assets/cars/${img}`;
+    document.querySelector(`#imageContainer-${id} .newImage`).src = imagePath;
     document.querySelector(`#imageContainer-${id}`).classList.add('animate');
     setTimeout(() => {
         document.querySelector(`#imageContainer-${id}`).classList.remove('animate');
-        document.querySelector(`#imageContainer-${id} .oldImage`).src = `${base}assets/cars/${img}`;
+        document.querySelector(`#imageContainer-${id} .oldImage`).src = imagePath;
         // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImage`).style.width = '100%';
         // element.parentElement.parentElement.querySelector(`#imageContainer-${id} .oldImage`).style.width = '100%';
         element.parentElement.parentElement.querySelector(`#imageContainer-${id} .newImageBox`).classList.remove('fixWitdth');
@@ -178,6 +179,86 @@ function initInventoryFilters() {
     });
 }
 
+function initCarDetail() {
+    const hero = document.getElementById('car-detail-hero');
+    const content = document.getElementById('car-detail-content');
+    if (!hero || !content || typeof carsData === 'undefined') return;
+
+    const carId = new URLSearchParams(window.location.search).get('id');
+    const car = carsData.find(item => String(item.id) === carId);
+    if (!car) {
+        document.getElementById('car-not-found').hidden = false;
+        return;
+    }
+
+    const setText = (id, value) => {
+        document.getElementById(id).textContent = value;
+    };
+    const fuel = car.fuel.charAt(0).toUpperCase() + car.fuel.slice(1);
+    const fuelCapacity = `${car.fuelCapacity} L`;
+    const power = `${car.power.toLocaleString('en-US')} cc`;
+    const price = `$${car.price.toLocaleString('en-US')}`;
+    const colors = Array.isArray(car.color)
+        ? car.color
+        : (car.color ? [{ name: car.color, code: car.color }] : []);
+
+    document.title = `${car.name} | Wheels on Fire`;
+    setText('car-subtitle', `${car.yearMade} / ${car.make} / ${fuel}`);
+    setText('car-name', car.name);
+    setText('car-price', price);
+    setText('overview-heading', car.name);
+    setText('overview-copy', `${car.name} is a ${car.yearMade} ${car.make} vehicle. Review its specifications, fuel, and transmission details below.`);
+    setText('stat-fuel', fuel);
+    setText('stat-capacity', fuelCapacity);
+    setText('stat-power', power);
+    setText('stat-year', String(car.yearMade));
+    setText('stat-transmission', car.transmission);
+    setText('spec-make', car.make);
+    setText('spec-model', car.name);
+    setText('spec-year', String(car.yearMade));
+    setText('spec-fuel', fuel);
+    setText('spec-capacity', fuelCapacity);
+    setText('spec-power', power);
+    setText('spec-transmission', car.transmission);
+    setText('spec-price', price);
+    setText('spec-color', colors.map(color => color.name).join(', ') || 'Not specified');
+    setText('summary-year', String(car.yearMade));
+    setText('summary-fuel', fuel);
+    setText('summary-transmission', car.transmission);
+    setText('summary-power', power);
+
+    const detailImageContainer = document.getElementById('imageContainer');
+    detailImageContainer.id = `imageContainer-${car.id}`;
+
+    const image = detailImageContainer.querySelector('.newImage');
+    const oldImage = detailImageContainer.querySelector('.oldImage');
+    image.src = `../assets/cars/${car.imgSrc}`;
+    oldImage.src = image.src;
+    image.alt = car.imgAlt || car.name;
+    oldImage.alt = '';
+
+    const colorContainer = document.getElementById('car-color-swatches');
+    const colorBox = colorContainer.parentElement;
+    colorContainer.style.display = 'flex';
+    colorContainer.style.gap = '10px';
+    colorBox.hidden = !colors.some(color => color.img);
+    colors.forEach((color, index) => {
+        if (!color.img) return;
+
+        const swatch = document.createElement('span');
+        swatch.className = index === 0 ? 'active' : '';
+        swatch.dataset.clr = color.name;
+        swatch.title = color.name;
+        swatch.style.setProperty('--clr', color.code || color.name);
+        swatch.onclick = () => changeColorOfCar(color.img, swatch, car.id);
+        colorContainer.appendChild(swatch);
+    });
+
+    hero.hidden = false;
+    content.hidden = false;
+}
+
+initCarDetail();
 initInventoryFilters();
 // document.querySelectorAll(".propertiesOfCars li").forEach((item) => {
 //     item.addEventListener("click", () => {
