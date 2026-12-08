@@ -113,7 +113,7 @@ var base = (window.location.pathname.includes('/cardetail/') || document.body.cl
 function changeColorOfCar(img,element, id) {
     let oldColor;
     const color = element.dataset.clr;
-    const imagePath = `${base}${img}`;
+    const imagePath = `${base}assets/cars/${img}`;
 
     element.parentElement.querySelector('.active').classList.remove('active');
     element.classList.add('active')
