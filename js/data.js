@@ -600,5 +600,46 @@ const carsData = [
         imgAlt: 'Toyota Land Cruiser 300',
         featured: false
     },
+    {
+        id: 17,
+        name: 'Peel P50',
+        make: 'Peel',
+        yearMade: 2020,
+        transmission: 'Manual',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#06f',
+                name: 'Blue',
+                img: 'assets/New cars/car-Peel p50-blue-.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-Peel p50-red- .jpeg'
+            },
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-Peel p50-black-.jpeg'
+            },
+            {
+                code: '#00008b',
+                name: 'Dark Blue',
+                img: 'assets/New cars/car-Peel p50-darkblue-.jpeg'
+            },
+            {
+                code: '#fff',
+                name: 'White',
+                img: 'assets/New cars/car-Peel p50-white-.jpeg'
+            }
+        ],
+        fuelCapacity: 3.8,
+        power: 49,
+        price: 100000,
+        imgSrc: '../New cars/car-Peel p50-blue-.jpeg',
+        imgAlt: 'Peel P50',
+        featured: false
+    },
    
 ];
