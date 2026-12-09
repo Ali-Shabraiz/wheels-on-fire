@@ -658,7 +658,7 @@ const carsData = [
         fuelCapacity: 3.8,
         power: 49,
         price: 100000,
-        imgSrc: '../New cars/car-Peel p50-black-.jpeg',
+        imgSrc: '../New cars/car-Peel p50-red- .jpeg',
         imgAlt: 'Peel P50',
         featured: false
     },

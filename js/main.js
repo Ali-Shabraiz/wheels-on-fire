@@ -1,7 +1,7 @@
 const totalHeroImages = 12;
 const RandomNumber = Math.ceil(Math.random() * totalHeroImages);
 const heroImageUrl = "../assets/site/home-hero-"+RandomNumber+'.png';
-const heroImageUrlMobile = "../assets/site/home-hero-"+RandomNumber+'.png';
+const heroImageUrlMobile = "../assets/site/home-hero-mobile-"+RandomNumber+'.png';
 
 document.documentElement.style.setProperty('--bg', `url("${heroImageUrl}")`);
 document.documentElement.style.setProperty('--bgMobile', `url("${heroImageUrlMobile}")`);
@@ -42,7 +42,7 @@ document.querySelectorAll("nav").forEach((nav) => {
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && nav.classList.contains("nav-open") && !document.querySelector('dialog[open]')) {
             closeMenu();
             menuButton.focus();
         }
@@ -54,6 +54,59 @@ document.querySelectorAll("nav").forEach((nav) => {
         }
     });
 });
+
+function initNavigationSearch() {
+    document.querySelectorAll('nav .nav-search-toggle').forEach(searchButton => {
+        const nav = searchButton.closest('nav');
+        const inventoryLink = nav && nav.querySelector('a[href*="inventory/index.html"]');
+        if (!inventoryLink) return;
+
+        const dialog = document.createElement('dialog');
+        dialog.className = 'car-search-dialog';
+        dialog.setAttribute('aria-labelledby', 'car-search-title');
+        dialog.innerHTML = `
+            <form>
+                <div class="car-search-dialog-header">
+                    <div>
+                        <h2 id="car-search-title">Find your next car</h2>
+                        <p>Search by make or model to explore our inventory.</p>
+                    </div>
+                    <button class="car-search-close" type="button" aria-label="Close search">&times;</button>
+                </div>
+                <label for="car-search-input">Make or model
+                    <input id="car-search-input" type="search" name="search" placeholder="e.g. BMW, Toyota, or SUV" autocomplete="off">
+                </label>
+                <button class="car-search-submit" type="submit">Search inventory</button>
+            </form>
+        `;
+        document.body.append(dialog);
+
+        const searchForm = dialog.querySelector('form');
+        const searchInput = dialog.querySelector('input');
+        const closeButton = dialog.querySelector('.car-search-close');
+
+        searchButton.addEventListener('click', () => {
+            dialog.showModal();
+            searchInput.focus();
+        });
+        closeButton.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        searchForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const inventoryUrl = new URL(inventoryLink.getAttribute('href'), window.location.href);
+            const query = searchInput.value.trim();
+            if (query) {
+                inventoryUrl.searchParams.set('search', query);
+            } else {
+                inventoryUrl.searchParams.delete('search');
+            }
+            window.location.href = inventoryUrl.href;
+        });
+    });
+}
+
 function displayCarCards(data, base = '../') {
     var container = document.getElementById('cardContainer');
     if (!container) return;
@@ -144,6 +197,8 @@ function initInventoryFilters() {
     const container = document.getElementById('cardContainer');
     if (!form || !container || typeof carsData === 'undefined') return;
 
+    form.elements.namedItem('search').value = new URLSearchParams(window.location.search).get('search') || '';
+
     const applyFilters = () => {
         const formData = new FormData(form);
         const query = String(formData.get('search') || '').trim().toLowerCase();
@@ -183,6 +238,8 @@ function initInventoryFilters() {
     form.addEventListener('reset', () => {
         window.requestAnimationFrame(() => applyFilters());
     });
+
+    applyFilters();
 }
 
 function initCarDetail() {
@@ -311,6 +368,7 @@ function initThankYouDialog() {
 }
 
 initCarDetail();
+initNavigationSearch();
 initInventoryFilters();
 initThankYouDialog();
 // document.querySelectorAll(".propertiesOfCars li").forEach((item) => {
