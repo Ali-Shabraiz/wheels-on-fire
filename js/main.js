@@ -85,16 +85,11 @@ function displayCarCards(data, base = '../') {
                 <span class="fa fa-gauge-high"></span>
                 ${car.power} ${car.powerUnit || 'CC'}
             </div>
-            <div class="colorBox">`
-                var count = 0;
-                (Array.isArray(car.color) ? car.color : []).forEach(clr => {
-                    if(!count){
-                        str += `<span class="active" data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
-                    } else
-                        str += `<span data-clr="${clr.name}" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})"></span>`
-
-                    count++;
-                })
+            <div class="colorBox">`;
+                (Array.isArray(car.color) ? car.color : []).forEach((clr, index) => {
+                    const activeClass = index === 0 ? ' active' : '';
+                    str += `<span class="color-swatch${activeClass}" data-clr="${clr.name}" role="button" tabindex="0" aria-label="Select ${clr.name} color" style="--clr:${clr.code}" onclick="changeColorOfCar('${clr.img}',this,${car.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"></span>`;
+                });
 
              
             str +=`</div>
