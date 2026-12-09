@@ -1,7 +1,10 @@
 const totalHeroImages = 12;
-const heroImage = heroImages[Math.floor(Math.random() * totalHeroImages)];
-const heroImageUrl = new URL(`../assets/site/${heroImage}`, document.currentScript.src);
-document.documentElement.style.setProperty('--bg', `url("${heroImageUrl.href}")`);
+const RandomNumber = Math.ceil(Math.random() * totalHeroImages);
+const heroImageUrl = "../assets/site/home-hero-"+RandomNumber+'.png';
+const heroImageUrlMobile = "../assets/site/home-hero-"+RandomNumber+'.png';
+
+document.documentElement.style.setProperty('--bg', `url("${heroImageUrl}")`);
+document.documentElement.style.setProperty('--bgMobile', `url("${heroImageUrlMobile}")`);
 
 document.querySelectorAll("nav").forEach((nav) => {
     const menuButton = nav.querySelector(".nav-menu-toggle");
