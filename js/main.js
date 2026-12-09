@@ -1,18 +1,5 @@
-const heroImages = [
-    'home-hero-1.png',
-    'home-hero-2.png',
-    'home-hero-3.png',
-    'home-hero-4.png',
-    'home-hero-5.png',
-    'home-hero-6.png',
-    'home-hero-7.png',
-    'home-hero-8.jpeg',
-    'home-hero-9.jpeg',
-    'home-hero-10.jpeg',
-    'home-hero-11.jpeg',
-    'home-hero-12.jpeg'
-];
-const heroImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+const totalHeroImages = 12;
+const heroImage = heroImages[Math.floor(Math.random() * totalHeroImages)];
 const heroImageUrl = new URL(`../assets/site/${heroImage}`, document.currentScript.src);
 document.documentElement.style.setProperty('--bg', `url("${heroImageUrl.href}")`);
 
