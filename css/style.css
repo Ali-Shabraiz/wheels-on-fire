@@ -1021,6 +1021,51 @@ nav .buttons button {
     border: none;
 }
 
+.form-thank-you-dialog {
+    width: min(440px, calc(100% - 32px));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    color: var(--blk);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.form-thank-you-dialog::backdrop {
+    background: rgba(10, 10, 12, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.form-thank-you-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px;
+    text-align: center;
+}
+
+.form-thank-you-content > .fa {
+    color: var(--primaryColor);
+    font-size: 40px;
+}
+
+.form-thank-you-content h2 {
+    margin: 0;
+}
+
+.form-thank-you-content p {
+    line-height: 1.6;
+}
+
+.form-thank-you-content button {
+    min-width: 120px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 footer {
     background-color: var(--blk);
     background-image: linear-gradient(rgba(0, 0, 0, 0.4), black), url('../assets/site/footer-bg.png');

@@ -260,8 +260,53 @@ function initCarDetail() {
     content.hidden = false;
 }
 
+function initThankYouDialog() {
+    const forms = document.querySelectorAll('.contactform, footer form');
+    if (!forms.length) return;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'form-thank-you-dialog';
+    dialog.setAttribute('aria-labelledby', 'form-thank-you-title');
+    dialog.setAttribute('aria-describedby', 'form-thank-you-message');
+
+    const content = document.createElement('div');
+    content.className = 'form-thank-you-content';
+
+    const icon = document.createElement('span');
+    icon.className = 'fa fa-circle-check';
+    icon.setAttribute('aria-hidden', 'true');
+
+    const title = document.createElement('h2');
+    title.id = 'form-thank-you-title';
+    title.textContent = 'Thank you!';
+
+    const message = document.createElement('p');
+    message.id = 'form-thank-you-message';
+
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'primaryColorButton';
+    closeButton.textContent = 'Close';
+    closeButton.addEventListener('click', () => dialog.close());
+
+    content.append(icon, title, message, closeButton);
+    dialog.append(content);
+    document.body.append(dialog);
+
+    forms.forEach(form => {
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            message.textContent = form.classList.contains('contactform')
+                ? 'Thank you for getting in touch. We appreciate your message.'
+                : 'Thank you for your interest in our newsletter.';
+            dialog.showModal();
+        });
+    });
+}
+
 initCarDetail();
 initInventoryFilters();
+initThankYouDialog();
 // document.querySelectorAll(".propertiesOfCars li").forEach((item) => {
 //     item.addEventListener("click", () => {
 //         item.parentElement.querySelectorAll("li").forEach((option) => option.classList.remove("active"));

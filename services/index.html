@@ -135,7 +135,8 @@
                 </ul>
                 <h3>Subscribe to Our NewsLetter</h3>
                 <form action="#">
-                    <input type="text" placeholder="Enter your Email Address">
+                    <label class="sr-only" for="newsletter-email">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" placeholder="Enter your Email Address" autocomplete="email" required>
                     <button type="submit" class="primaryColorButton">Subscribe</button>
                 </form>
             </li>

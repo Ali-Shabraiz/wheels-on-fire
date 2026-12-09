@@ -103,7 +103,7 @@
                 <legend class="sr-only">Phone and subject</legend>
                 <span class="col">
                     <label for="phone-number">Phone Number: *</label>
-                    <input type="tel" id="phone-number" name="phone" placeholder="+92 3xx xxxxxxx" autocomplete="tel" required>
+                    <input type="tel" id="phone-number" name="phone" placeholder="+92 3xx xxxxxxx" autocomplete="tel" pattern="[+]?[0-9\s\(\)\-]{7,20}" title="Enter a phone number using 7 to 20 digits, spaces, or common separators." required>
                 </span>
                 <span class="col">
                     <label for="subject">Subject: *</label>
