@@ -65,12 +65,12 @@ function displayCarCards(data, base = '../') {
         str += `
         <div class="imageContainer" id="imageContainer-${car.id}">
         <div class="img newImageBox">
-        
-                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="newImage" id="newImage">
+
+                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="newImage">
             
         </div>
         <div class="img oldImageBox">
-                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="oldImage" id="oldImage">
+                <img src="${base}assets/cars/${car.imgSrc}" alt="${car.imgAlt}" class="oldImage">
         </div>
              
              </div>
@@ -149,9 +149,15 @@ function initInventoryFilters() {
         const minPrice = Number(formData.get('min-price')) || 0;
         const maxPriceValue = formData.get('max-price');
         const maxPrice = maxPriceValue ? Number(maxPriceValue) : Infinity;
-        const makes = formData.getAll('make').map(value => value.toLowerCase());
-        const transmissions = formData.getAll('transmission').map(value => value.toLowerCase());
-        const fuels = formData.getAll('fuel').map(value => value.toLowerCase());
+        const makes = Array.from(formData.entries())
+            .filter(([name]) => name.startsWith('make-'))
+            .map(([, value]) => String(value).toLowerCase());
+        const transmissions = Array.from(formData.entries())
+            .filter(([name]) => name.startsWith('transmission-'))
+            .map(([, value]) => String(value).toLowerCase());
+        const fuels = Array.from(formData.entries())
+            .filter(([name]) => name.startsWith('fuel-'))
+            .map(([, value]) => String(value).toLowerCase());
 
         const filteredCars = carsData.filter(car => {
             const searchable = `${car.make} ${car.name}`.toLowerCase();

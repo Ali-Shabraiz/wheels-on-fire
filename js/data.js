@@ -589,5 +589,76 @@ const carsData = [
         imgSrc: '../New cars/car-Toyota-Mark X-Black.jpeg',
         imgAlt: 'Toyota Mark X',
         featured: false
+    },{
+      id: 20,
+        name: 'Super Asia Rickshaw',
+        make: 'Superasia',
+        yearMade: 2030,
+        transmission: 'Automatic',
+        fuel: 'diesel',
+        color: [
+            {
+                code: '#fbf7f7',
+                name: 'White',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-White.jpeg'
+            },
+            {
+                code: '#0ead08',
+                name: 'Green',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-Green.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-red.jpeg'
+            },
+            {
+                code: '#d7ea0b',
+                name: 'Yellow',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-Yellow.jpeg'
+            }
+        ],
+        fuelCapacity: 2.5,
+        power: 5000,
+        price: 535,
+        imgSrc: '../New cars/car-SuperAsia-Rickhaw-White.jpeg',
+        imgAlt: 'Super Aisa Rickshaw',
+        featured: false
+    },
+    {
+      id: 21,
+        name: 'Toyata Lexus',
+        make: 'Toyata',
+        yearMade: 2026,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#fbf7f7',
+                name: 'White',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-White.jpeg'
+            },
+            {
+                code: '#0ead08',
+                name: 'Green',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-Green.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-red.jpeg'
+            },
+            {
+                code: '#d7ea0b',
+                name: 'Yellow',
+                img: 'assets/New cars/car-SuperAsia-Rickhaw-Yellow.jpeg'
+            }
+        ],
+        fuelCapacity: 2.5,
+        power: 5000,
+        price: 535,
+        imgSrc: '../New cars/car-SuperAsia-Rickhaw-White.jpeg',
+        imgAlt: 'Super Aisa Rickshaw',
+        featured: false
     },
 ];
