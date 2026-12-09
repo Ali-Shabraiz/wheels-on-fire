@@ -378,6 +378,37 @@ const carsData = [
         featured: false
     },
     {
+        id: 18,
+        name: 'Mercedes-Maybach S-Class',
+        make: 'Mercedes-Maybach',
+        yearMade: 2024,
+        transmission: 'Automatic',
+        fuel: 'petrol',
+        color: [
+            {
+                code: '#111',
+                name: 'Black',
+                img: 'assets/New cars/car-mercedes-maybach-black.jpeg'
+            },
+            {
+                code: '#808080',
+                name: 'Grey',
+                img: 'assets/New cars/car-mercedes-maybach-grey.jpeg'
+            },
+            {
+                code: '#f00',
+                name: 'Red',
+                img: 'assets/New cars/car-mercedes-maybach-red.jpeg'
+            }
+        ],
+        fuelCapacity: 4.0,
+        power: 3982,
+        price: 250000,
+        imgSrc: '../New cars/car-mercedes-maybach-black.jpeg',
+        imgAlt: 'Mercedes-Maybach S-Class',
+        featured: false
+    },
+    {
         id: 5,
         name: 'Rolls-Royce Cullinan',
         make: 'Rolls-Royce',
@@ -609,11 +640,6 @@ const carsData = [
         fuel: 'petrol',
         color: [
             {
-                code: '#06f',
-                name: 'Blue',
-                img: 'assets/New cars/car-Peel p50-blue-.jpeg'
-            },
-            {
                 code: '#f00',
                 name: 'Red',
                 img: 'assets/New cars/car-Peel p50-red- .jpeg'
@@ -627,17 +653,12 @@ const carsData = [
                 code: '#00008b',
                 name: 'Dark Blue',
                 img: 'assets/New cars/car-Peel p50-darkblue-.jpeg'
-            },
-            {
-                code: '#fff',
-                name: 'White',
-                img: 'assets/New cars/car-Peel p50-white-.jpeg'
             }
         ],
         fuelCapacity: 3.8,
         power: 49,
         price: 100000,
-        imgSrc: '../New cars/car-Peel p50-blue-.jpeg',
+        imgSrc: '../New cars/car-Peel p50-black-.jpeg',
         imgAlt: 'Peel P50',
         featured: false
     },
