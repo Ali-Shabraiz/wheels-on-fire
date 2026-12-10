@@ -165,9 +165,7 @@ var base = (window.location.pathname.includes('/cardetail/') || document.body.cl
     ? '../'
     : './';
 function changeColorOfCar(img,element, id) {
-    const imagePath = img.startsWith('assets/') || img.startsWith('Fah Effect/')
-        ? `${base}${img}`
-        : `${base}assets/cars/${img}`;
+    const imagePath = getCarImagePath(img);
     const imageContainer = document.getElementById(`imageContainer-${id}`);
     const newImage = imageContainer.querySelector('.newImage');
     const oldImage = imageContainer.querySelector('.oldImage');
@@ -192,6 +190,14 @@ function changeColorOfCar(img,element, id) {
         oldImageBox.classList.remove('fixWitdth');
     }, 800);
 }
+
+function getCarImagePath(image) {
+    const imagePath = image.startsWith('assets/') || image.startsWith('Fah Effect/')
+        ? `${base}${image}`
+        : `${base}assets/cars/${image}`;
+    return new URL(imagePath, window.location.href).href;
+}
+
 function initInventoryFilters() {
     const form = document.getElementById('inventory-filters');
     const container = document.getElementById('cardContainer');
@@ -245,21 +251,27 @@ function initInventoryFilters() {
 function initCarDetail() {
     const hero = document.getElementById('car-detail-hero');
     const content = document.getElementById('car-detail-content');
-    if (!hero || !content || typeof carsData === 'undefined') return;
+    const notFound = document.getElementById('car-not-found');
+    if (!hero || !content || !notFound || typeof carsData === 'undefined') return;
 
     const carId = new URLSearchParams(window.location.search).get('id');
     const car = carsData.find(item => String(item.id) === carId);
     if (!car) {
-        document.getElementById('car-not-found').hidden = false;
+        document.title = 'Car not found | Wheels on Fire';
         return;
     }
 
     const setText = (id, value) => {
         document.getElementById(id).textContent = value;
     };
-    const fuel = car.fuel.charAt(0).toUpperCase() + car.fuel.slice(1);
-    const fuelCapacity = `${car.fuelCapacity} ${car.fuelCapacityUnit || 'L'}`;
-    const power = `${car.power.toLocaleString('en-US')} ${car.powerUnit || 'cc'}`;
+    const fuel = car.fuel ? car.fuel.charAt(0).toUpperCase() + car.fuel.slice(1) : 'Not specified';
+    const fuelCapacityLabel = car.fuelCapacityLabel || 'Fuel capacity';
+    const fuelCapacity = car.fuelCapacity == null
+        ? 'Not specified'
+        : `${car.fuelCapacity.toLocaleString('en-US')} ${car.fuelCapacityUnit || 'L'}`;
+    const power = car.power == null
+        ? 'Not specified'
+        : `${car.power.toLocaleString('en-US')} ${car.powerUnit || 'cc'}`;
     const price = `$${car.price.toLocaleString('en-US')}`;
     const colors = Array.isArray(car.color)
         ? car.color
@@ -270,57 +282,91 @@ function initCarDetail() {
     setText('car-name', car.name);
     setText('car-price', price);
     setText('overview-heading', car.name);
-    setText('overview-copy', `${car.name} is a ${car.yearMade} ${car.make} vehicle. Review its specifications, fuel, and transmission details below.`);
-    setText('stat-fuel', fuel);
-    setText('stat-capacity', fuelCapacity);
-    setText('stat-power', power);
-    document.querySelector('#stat-capacity').parentElement.querySelector('.light').textContent = car.fuelCapacityLabel || 'Fuel capacity';
-    setText('stat-year', String(car.yearMade));
-    setText('stat-transmission', car.transmission);
-    setText('spec-make', car.make);
-    setText('spec-model', car.name);
-    setText('spec-year', String(car.yearMade));
-    setText('spec-fuel', fuel);
-    setText('spec-capacity', fuelCapacity);
-    setText('spec-power', power);
-    document.querySelector('#spec-capacity').parentElement.querySelector('dt').textContent = car.fuelCapacityLabel || 'Fuel capacity';
-    setText('spec-transmission', car.transmission);
-    setText('spec-price', price);
-    setText('spec-color', colors.map(color => color.name).join(', ') || 'Not specified');
-    setText('summary-year', String(car.yearMade));
-    setText('summary-fuel', fuel);
-    setText('summary-transmission', car.transmission);
-    setText('summary-power', power);
+    setText('overview-copy', `${car.name} is a ${car.yearMade} ${car.make} vehicle powered by ${fuel.toLowerCase()} and equipped with ${car.transmission || 'an unspecified'} transmission.`);
 
-    const detailImageContainer = document.getElementById('imageContainer');
-    detailImageContainer.id = `imageContainer-${car.id}`;
-
-    const image = detailImageContainer.querySelector('.newImage');
-    const oldImage = detailImageContainer.querySelector('.oldImage');
-    image.src = `../assets/cars/${car.imgSrc}`;
-    oldImage.src = image.src;
+    const image = document.getElementById('car-image');
+    image.src = getCarImagePath(car.imgSrc);
     image.alt = car.imgAlt || car.name;
-    oldImage.alt = '';
+
+    const highlightValues = [
+        ['fa-calendar', 'Year', String(car.yearMade)],
+        ['fa-gas-pump', 'Fuel type', fuel],
+        ['fa-droplet', fuelCapacityLabel, fuelCapacity],
+        ['fa-gauge-high', car.powerUnit ? 'Power' : 'Displacement', power],
+        ['fa-gears', 'Transmission', car.transmission || 'Not specified']
+    ];
+    const highlights = document.getElementById('car-highlights');
+    highlightValues.forEach(([icon, label, value]) => {
+        const item = document.createElement('li');
+        item.innerHTML = `<span class="fa ${icon}" aria-hidden="true"></span>
+            <span class="bottom"><span><span class="light"></span><br><span class="highLighted"></span></span></span>`;
+        item.querySelector('.light').textContent = label;
+        item.querySelector('.highLighted').textContent = value;
+        highlights.appendChild(item);
+    });
+
+    const specifications = [
+        ['Make', car.make],
+        ['Model', car.name],
+        ['Year', String(car.yearMade)],
+        ['Fuel type', fuel],
+        [fuelCapacityLabel, fuelCapacity],
+        [car.powerUnit ? 'Power' : 'Displacement', power],
+        ['Transmission', car.transmission || 'Not specified'],
+        ['Price', price],
+        ['Available colors', colors.map(color => color.name).join(', ') || 'Not specified']
+    ];
+    const specContainer = document.getElementById('car-specifications');
+    const specColumns = [document.createElement('dl'), document.createElement('dl')];
+    specifications.forEach(([label, value], index) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        specColumns[index % specColumns.length].appendChild(row);
+    });
+    specContainer.replaceChildren(...specColumns);
 
     const colorContainer = document.getElementById('car-color-swatches');
-    const colorBox = colorContainer.parentElement;
-    colorContainer.style.display = 'flex';
-    colorContainer.style.gap = '10px';
+    const colorBox = document.getElementById('car-color-box');
     colorBox.hidden = !colors.some(color => color.img);
     colors.forEach((color, index) => {
         if (!color.img) return;
 
-        const swatch = document.createElement('span');
-        swatch.className = index === 0 ? 'active' : '';
+        const swatch = document.createElement('button');
+        swatch.type = 'button';
+        swatch.className = `circle${index === 0 ? ' active' : ''}`;
         swatch.dataset.clr = color.name;
         swatch.title = color.name;
+        swatch.setAttribute('aria-label', `Show ${color.name}`);
+        swatch.setAttribute('aria-pressed', String(index === 0));
         swatch.style.setProperty('--clr', color.code || color.name);
-        swatch.onclick = () => changeColorOfCar(color.img, swatch, car.id);
+        swatch.addEventListener('click', () => {
+            const imagePath = getCarImagePath(color.img);
+            if (image.src !== imagePath) {
+                image.classList.add('color-changing');
+                image.onload = () => image.classList.remove('color-changing');
+                image.onerror = () => {
+                    image.classList.remove('color-changing');
+                    console.error(`Unable to load ${color.name} image for ${car.name}: ${imagePath}`);
+                };
+                image.src = imagePath;
+            }
+            image.alt = `${car.imgAlt || car.name} - ${color.name}`;
+            colorContainer.querySelectorAll('.circle').forEach(button => {
+                const isActive = button === swatch;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+        });
         colorContainer.appendChild(swatch);
     });
 
     hero.hidden = false;
     content.hidden = false;
+    notFound.hidden = true;
 }
 
 function initThankYouDialog() {

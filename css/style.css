@@ -305,6 +305,11 @@ textarea:focus {
     max-height: 58vh;
     object-fit: contain;
     z-index: 1;
+    transition: opacity 180ms ease;
+}
+
+.carDetail .car-detail-image.color-changing {
+    opacity: 0.35;
 }
 
 .carDetail .propertiesOfCars {
@@ -345,14 +350,31 @@ textarea:focus {
 }
 
 .carDetail .colorBox .circle {
+    background-color: var(--clr);
     border: 2px solid transparent;
     cursor: pointer;
     padding: 0;
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.carDetail .colorBox .circle:hover {
+    transform: scale(1.1);
+}
+
+.carDetail .colorBox .circle:focus-visible {
+    outline: 2px solid var(--blk);
+    outline-offset: 3px;
 }
 
 .carDetail .colorBox .circle.active {
     border-color: var(--blk);
     box-shadow: 0 0 0 2px var(--wte) inset;
+}
+
+.carDetail .colorBox #car-color-swatches {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .carDetail .carInfoScrollAble {
@@ -367,6 +389,23 @@ textarea:focus {
 
 .car-detail-content {
     padding: 70px 50px;
+}
+
+.car-detail-not-found {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.car-detail-not-found h1 {
+    margin-bottom: 12px;
+    color: var(--blk);
+}
+
+.car-detail-not-found p {
+    margin-bottom: 24px;
+    color: #686868;
 }
 
 .carDetail[hidden],
