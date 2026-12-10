@@ -951,7 +951,8 @@ nav .buttons button {
     flex-direction: column;
     gap: 5px;
     overflow: hidden;
-    /* padding: 20px; */
+    padding: 15px;
+    border-radius: 15px;
 }
 
 .contactDetails {
@@ -2931,5 +2932,153 @@ footer .content form input {
 
     .detail-cta {
         padding: 26px 20px;
+    }
+}
+
+button:not(:disabled),
+a,
+nav .logo,
+summary,
+.freturedProducts .item,
+.freturedProducts .item h3,
+.contactDetails .item,
+.whyUs .item,
+.servicesGrid .item,
+.achievements .item,
+.motivation .col,
+.feature-grid article,
+.faq-list details,
+footer .content .socialmediaicons li {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+        box-shadow 180ms ease, transform 180ms ease;
+}
+
+.nav-menu-toggle:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid var(--primaryColor);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    button:not(:disabled):hover,
+    a.primaryColorButton:hover,
+    .filter-submit:hover,
+    .car-search-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(230, 0, 0, 0.24);
+    }
+
+    nav .buttons button:not(.nav-search-toggle):hover {
+        outline-color: var(--primaryColor);
+        background-color: var(--primaryColor);
+        color: var(--wte);
+    }
+
+    nav .logo:hover {
+        transform: scale(1.025);
+        filter: drop-shadow(0 0 8px rgba(230, 0, 0, 0.3));
+    }
+
+    .nav-search-toggle:hover,
+    .car-search-close:hover,
+    .filter-reset:hover {
+        color: var(--primaryColor);
+    }
+
+    nav .nav-menu-toggle:hover {
+        border-color: var(--primaryColor);
+        background-color: rgba(230, 0, 0, 0.12);
+        color: var(--primaryColor);
+    }
+
+    .filter-reset:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .freturedProducts .item:hover,
+    .contactDetails .item:hover,
+    .whyUs .item:not(:first-child):hover,
+    .servicesGrid .item:hover,
+    .achievements .item:hover,
+    .motivation .col:hover,
+    .feature-grid article:hover,
+    .faq-list details:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(10, 10, 12, 0.12);
+    }
+
+    .freturedProducts .item button:hover {
+        transform: translateX(3px);
+        box-shadow: 0 5px 14px rgba(230, 0, 0, 0.3);
+    }
+
+    .freturedProducts .item .imageContainer img {
+        transition: transform 280ms ease;
+    }
+
+    .freturedProducts .item:hover .imageContainer img {
+        transform: scale(1.035);
+    }
+
+    .freturedProducts .item:hover h3 {
+        color: var(--primaryColor);
+    }
+
+    .faq-list summary:hover {
+        color: var(--primaryColor);
+    }
+
+    footer .content a:hover {
+        color: #ff6b6b;
+    }
+
+    footer .content .socialmediaicons li:hover {
+        transform: translateY(-3px);
+        background-color: var(--primaryColor);
+        color: var(--wte);
+    }
+
+    .carDetail .carInfoScrollAble li:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.34);
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button:not(:disabled),
+    a,
+    nav .logo,
+    summary,
+    .freturedProducts .item,
+    .freturedProducts .item h3,
+    .contactDetails .item,
+    .whyUs .item,
+    .servicesGrid .item,
+    .achievements .item,
+    .motivation .col,
+    .feature-grid article,
+    .faq-list details,
+    footer .content .socialmediaicons li {
+        transition: none;
+    }
+
+    .freturedProducts .item:hover,
+    .contactDetails .item:hover,
+    .whyUs .item:not(:first-child):hover,
+    .servicesGrid .item:hover,
+    .achievements .item:hover,
+    .motivation .col:hover,
+    .feature-grid article:hover,
+    .faq-list details:hover,
+    .freturedProducts .item button:hover,
+    .carDetail .carInfoScrollAble li:hover,
+    footer .content .socialmediaicons li:hover,
+    nav .logo:hover {
+        transform: none;
     }
 }
