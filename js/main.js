@@ -216,7 +216,7 @@ function displayCarCards(data, base = '../') {
 var base = (window.location.pathname.includes('/cardetail/') || document.body.classList.contains('inventoryPage'))
     ? '../'
     : './';
-function changeColorOfCar(img,element, id) {
+function changeColorOfCar(img,element, id,imgPreFix = '') {
     const imagePath = getCarImagePath(img);
     const imageContainer = document.getElementById(`imageContainer-${id}`);
     const newImage = imageContainer.querySelector('.newImage');
@@ -249,10 +249,10 @@ function changeColorOfCar(img,element, id) {
     }, 800);
 }
 
-function getCarImagePath(image) {
+function getCarImagePath(image,prefix) {
     const imagePath = image.startsWith('assets/')
         ? `${base}${image}`
-        : `${base}assets/cars/${image}`;
+        : `${base}assets/cars/${prefix}${image}`;
     return new URL(imagePath, window.location.href).href;
 }
 
@@ -424,7 +424,7 @@ function initCarDetail() {
         swatch.setAttribute('aria-pressed', String(isActive));
         swatch.style.setProperty('--clr', color.code || color.name);
         swatch.addEventListener('click', () => {
-            changeColorOfCar(color.img, swatch, car.id);
+            changeColorOfCar(color.img, swatch, car.id,'transprent-');
             image.alt = `${car.imgAlt || car.name} - ${color.name}`;
             oldImage.alt = image.alt;
         });
