@@ -326,33 +326,33 @@ textarea:focus {
     align-items: center;
     bottom: 175px;
     right: 40px;
-    background: rgba(255, 255, 255, 0.9);
+    gap: 10px;
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
-.carDetail .colorBox span {
+.carDetail .colorBox .circle {
+    box-sizing: border-box;
     width: 15px;
+    min-width: 15px;
     height: 15px;
     border-radius: 50%;
     filter: drop-shadow(0 0 1px var(--blk));
     background-color: var(--clr);
     cursor: pointer;
 }
-.carDetail .colorBox span.active {
-    outline: 2px solid var(--clr);
-    outline-offset: 3px;
-}
 
 .carDetail .colorBox > span {
     color: var(--blk);
     font-size: 12px;
-    font-weight: 800;
-    margin-right: 4px;
-    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.6;
 }
 
 .carDetail .colorBox .circle {
-    background-color: var(--clr);
     border: 2px solid transparent;
-    cursor: pointer;
     padding: 0;
     transition: transform 160ms ease, border-color 160ms ease;
 }
@@ -362,13 +362,13 @@ textarea:focus {
 }
 
 .carDetail .colorBox .circle:focus-visible {
-    outline: 2px solid var(--blk);
+    outline: 2px solid var(--primaryColor);
     outline-offset: 3px;
 }
 
 .carDetail .colorBox .circle.active {
-    border-color: var(--blk);
-    box-shadow: 0 0 0 2px var(--wte) inset;
+    outline: 2px solid var(--clr);
+    outline-offset: 3px;
 }
 
 .carDetail .colorBox #car-color-swatches {
@@ -2549,13 +2549,10 @@ footer .content form input {
         max-width: calc(100% - 40px);
     }
 
-    .carDetail .colorBox > span {
-        display: none;
-    }
-
     .carDetail .colorBox .circle {
-        width: 24px;
-        height: 24px;
+        width: 15px;
+        min-width: 15px;
+        height: 15px;
     }
 
     .feature-grid {
