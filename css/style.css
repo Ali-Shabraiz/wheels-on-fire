@@ -2579,6 +2579,56 @@ footer .content form input {
     background: none;
 }
 
+body.car-detail-not-found-page {
+    min-height: 100vh;
+    background: #0a0a0c url("../assets/site/404.png") center / cover fixed no-repeat;
+}
+
+body.car-detail-not-found-page .car-detail-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 120px 24px 40px;
+}
+
+
+
+body.car-detail-not-found-page .car-detail-not-found .primaryColorButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 15px 26px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+body.car-detail-not-found-page .car-detail-not-found .primaryColorButton::after {
+    content: "\2192";
+    font-size: 1.15em;
+}
+
+body.car-detail-not-found-page .car-detail-not-found .primaryColorButton:hover {
+    background-color: #c90000 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+body.car-detail-not-found-page .car-detail-not-found .primaryColorButton:focus-visible {
+    outline: 2px solid var(--wte);
+    outline-offset: 4px;
+}
+
 .carDetail {
     display: block;
     height: auto;

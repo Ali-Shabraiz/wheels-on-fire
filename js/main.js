@@ -277,6 +277,7 @@ function initCarDetail() {
     const car = carsData.find(item => String(item.id) === carId);
     if (!car) {
         document.title = 'Car not found | Wheels on Fire';
+        document.body.classList.add('car-detail-not-found-page');
         return;
     }
 
