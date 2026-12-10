@@ -198,6 +198,19 @@ function getCarImagePath(image) {
     return new URL(imagePath, window.location.href).href;
 }
 
+function getCarDetailImagePath(image) {
+    const fileName = image.split('/').pop();
+    const imageName = fileName.replace(/\.[^.]+$/, '');
+    if (imageName.startsWith('car-Ferrari-488-GTB-')) {
+        return getCarImagePath(image);
+    }
+
+    const suffix = /^car-BMW-i7-(blue|grey|red)$/i.test(imageName)
+        ? '_photoroom.png'
+        : '-Photoroom.png';
+    return new URL(`${base}assets/car removed bg/${imageName}${suffix}`, window.location.href).href;
+}
+
 function initInventoryFilters() {
     const form = document.getElementById('inventory-filters');
     const container = document.getElementById('cardContainer');
@@ -285,8 +298,11 @@ function initCarDetail() {
     setText('overview-copy', `${car.name} is a ${car.yearMade} ${car.make} vehicle powered by ${fuel.toLowerCase()} and equipped with ${car.transmission || 'an unspecified'} transmission.`);
 
     const image = document.getElementById('car-image');
-    image.src = getCarImagePath(car.imgSrc);
-    image.alt = car.imgAlt || car.name;
+    const initialColor = colors.find(color => color.img);
+    image.src = getCarDetailImagePath(initialColor ? initialColor.img : car.imgSrc);
+    image.alt = initialColor
+        ? `${car.imgAlt || car.name} - ${initialColor.name}`
+        : (car.imgAlt || car.name);
 
     const highlightValues = [
         ['fa-calendar', 'Year', String(car.yearMade)],
@@ -344,7 +360,7 @@ function initCarDetail() {
         swatch.setAttribute('aria-pressed', String(index === 0));
         swatch.style.setProperty('--clr', color.code || color.name);
         swatch.addEventListener('click', () => {
-            const imagePath = getCarImagePath(color.img);
+            const imagePath = getCarDetailImagePath(color.img);
             if (image.src !== imagePath) {
                 image.classList.add('color-changing');
                 image.onload = () => image.classList.remove('color-changing');
