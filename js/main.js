@@ -217,7 +217,7 @@ var base = (window.location.pathname.includes('/cardetail/') || document.body.cl
     ? '../'
     : './';
 function changeColorOfCar(img,element, id,imgPreFix = '') {
-    const imagePath = getCarImagePath(img);
+    const imagePath = getCarImagePath(img,imgPreFix);
     const imageContainer = document.getElementById(`imageContainer-${id}`);
     const newImage = imageContainer.querySelector('.newImage');
     const oldImage = imageContainer.querySelector('.oldImage');
@@ -249,10 +249,18 @@ function changeColorOfCar(img,element, id,imgPreFix = '') {
     }, 800);
 }
 
-function getCarImagePath(image,prefix) {
-    const imagePath = image.startsWith('assets/')
-        ? `${base}${image}`
-        : `${base}assets/cars/${prefix}${image}`;
+function getCarImagePath(image) {
+    let prefix = (document.body.classList.contains('carDetail') ? 'transparent-' : '')
+  
+    let index = image.lastIndexOf("/");
+    let newImgPath = image.slice(0, index + 1) + prefix + image.slice(index + 1);
+      if (prefix == 'transparent-') {
+        newImgPath = newImgPath.replace(/\.[^/.]+$/, '.png');
+    }
+    console.log(newImgPath)
+    const imagePath = newImgPath.startsWith('assets/')
+        ? `${base}${newImgPath}`
+        : `${base}assets/cars/${newImgPath}`;
     return new URL(imagePath, window.location.href).href;
 }
 
@@ -424,7 +432,7 @@ function initCarDetail() {
         swatch.setAttribute('aria-pressed', String(isActive));
         swatch.style.setProperty('--clr', color.code || color.name);
         swatch.addEventListener('click', () => {
-            changeColorOfCar(color.img, swatch, car.id,'transprent-');
+            changeColorOfCar(color.img, swatch, car.id,'transparent-');
             image.alt = `${car.imgAlt || car.name} - ${color.name}`;
             oldImage.alt = image.alt;
         });
