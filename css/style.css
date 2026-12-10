@@ -2101,7 +2101,7 @@ footer .content form input {
     }
 }
 .carDetail .imageContainer .img img {
-    max-width: none;
+    max-width: none !important;
 }
 
 @media (max-width: 600px) {
@@ -2569,5 +2569,367 @@ footer .content form input {
     .detail-cta .primaryColorButton {
         width: 100%;
         justify-content: center;
+    }
+}
+
+.main.noBGIMG {
+    height: auto;
+    min-height: 0;
+    background: none;
+}
+
+.carDetail {
+    display: block;
+    height: auto;
+    min-height: clamp(700px, 100svh, 900px);
+    overflow: hidden;
+    color: #f7f7f8;
+    background:
+        radial-gradient(ellipse at 76% 46%, rgba(230, 0, 0, 0.2), transparent 38%),
+        linear-gradient(125deg, #0b0c0f 0%, #17181c 55%, #0b0c0f 100%);
+}
+
+.carDetail .content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-rows: 1fr auto auto;
+    align-items: center;
+    column-gap: clamp(24px, 5vw, 80px);
+    row-gap: 18px;
+    width: min(1320px, 100%);
+    min-height: inherit;
+    margin: 0 auto;
+    padding: 145px 48px 32px;
+}
+
+.car-detail-heading {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+}
+
+.car-detail-heading .subtitle {
+    color: #ff6868;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+}
+
+.car-detail-heading .subtitle::after {
+    width: 48px;
+    background: #e60000;
+}
+
+.car-detail-heading h1 {
+    max-width: 560px;
+    margin: 16px 0;
+    color: #fff;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 700;
+    letter-spacing: -2.5px;
+    line-height: 1.03;
+}
+
+.car-price {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.car-price strong {
+    color: #fff;
+    font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.car-price span {
+    color: #aaaeb7;
+}
+
+.carDetail .imageContainer {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 1.35;
+    transform: none;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1), transparent 68%);
+}
+
+.carDetail .imageContainer .img,
+.carDetail .imageContainer .img img {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transform: none;
+}
+
+.carDetail .imageContainer .img img {
+    z-index: 1;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.carDetail .colorBox {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 16px;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.carDetail .colorBox > span {
+    color: #d3d4d8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 1;
+}
+
+.carDetail .colorBox .circle {
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    filter: none;
+}
+
+.carDetail .colorBox .circle.active {
+    outline-color: #fff;
+}
+
+.carDetail .carInfoScrollAble {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    overflow: visible;
+}
+
+.carDetail .carInfoScrollAble li {
+    min-width: 0;
+    height: 104px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: none;
+    color: #fff;
+}
+
+.carDetail .carInfoScrollAble li .fa {
+    width: 30px;
+    height: 30px;
+    background: rgba(230, 0, 0, 0.22);
+    color: #ff7777;
+}
+
+.carDetail .carInfoScrollAble li .bottom {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+}
+
+.carDetail .carInfoScrollAble li .light {
+    color: #aeb0b7;
+    font-size: 0.72rem;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.carDetail .carInfoScrollAble li .highLighted {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.car-detail-content {
+    padding: 76px 48px;
+    background: #f7f7f8;
+}
+
+.detail-overview,
+.detail-specs,
+.detail-cta {
+    max-width: 1200px;
+}
+
+.detail-overview {
+    gap: clamp(28px, 6vw, 88px);
+    margin-bottom: 72px;
+}
+
+.detail-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.detail-eyebrow::after {
+    width: 48px;
+}
+
+.detail-overview h2,
+.detail-specs h2,
+.detail-cta h2 {
+    margin-top: 10px;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.detail-overview p {
+    max-width: 560px;
+    font-size: 1.05rem;
+}
+
+.detail-specs {
+    margin-bottom: 72px;
+}
+
+.detail-section-heading {
+    margin-bottom: 22px;
+}
+
+.spec-grid {
+    overflow: hidden;
+    border-color: #e7e8eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 44px rgba(17, 18, 22, 0.045);
+}
+
+.spec-grid dl {
+    padding: 18px 26px;
+}
+
+.spec-grid dl div {
+    padding: 15px 0;
+}
+
+.spec-grid dt {
+    color: #777b84;
+}
+
+.spec-grid dd {
+    overflow-wrap: anywhere;
+}
+
+.detail-cta {
+    padding: 34px clamp(22px, 4vw, 44px);
+    border-radius: 16px;
+    background: #111216;
+}
+
+.detail-cta h2 {
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .carDetail,
+    .carDetail .content {
+        min-height: 0;
+    }
+
+    .carDetail .content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
+        gap: 20px;
+        padding: 132px 28px 30px;
+    }
+
+    .car-detail-heading {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .carDetail .imageContainer {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 0;
+        aspect-ratio: 1.5;
+    }
+
+    .carDetail .colorBox {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: center;
+    }
+
+    .carDetail .carInfoScrollAble {
+        grid-column: 1;
+        grid-row: 4;
+        grid-template-columns: repeat(5, minmax(150px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .car-detail-content {
+        padding: 56px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .carDetail .content {
+        gap: 16px;
+        padding: 118px 18px 24px;
+    }
+
+    .car-detail-heading h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    .carDetail .imageContainer {
+        aspect-ratio: 1.25;
+    }
+
+    .carDetail .colorBox {
+        gap: 11px;
+        padding: 9px 13px;
+    }
+
+    .car-detail-content {
+        padding: 48px 18px;
+    }
+
+    .detail-overview {
+        gap: 18px;
+        margin-bottom: 48px;
+    }
+
+    .detail-specs {
+        margin-bottom: 48px;
+    }
+
+    .spec-grid dl {
+        padding: 12px 16px;
+    }
+
+    .spec-grid dl div {
+        gap: 12px;
+    }
+
+    .detail-cta {
+        padding: 26px 20px;
     }
 }
