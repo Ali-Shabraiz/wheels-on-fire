@@ -202,6 +202,19 @@ function getCarImagePath(image) {
     return new URL(imagePath, window.location.href).href;
 }
 
+function getCarDetailImagePath(image) {
+    const fileName = image.split('/').pop();
+    const imageName = fileName.replace(/\.[^.]+$/, '');
+    if (imageName.startsWith('car-Ferrari-488-GTB-')) {
+        return getCarImagePath(image);
+    }
+
+    const suffix = /^car-BMW-i7-(blue|grey|red)$/i.test(imageName)
+        ? '_photoroom.png'
+        : '-Photoroom.png';
+    return new URL(`${base}assets/car removed bg/${imageName}${suffix}`, window.location.href).href;
+}
+
 function initInventoryFilters() {
     const form = document.getElementById('inventory-filters');
     const container = document.getElementById('cardContainer');
