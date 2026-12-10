@@ -134,7 +134,7 @@ function initIntroVideo() {
     const base = (document.body.classList.contains('homePage')) ? './' : '../';
     const video = dialog.querySelector('video');
     const closeButton = dialog.querySelector('.intro-video-close');
-    const videoUrl = new URL(`${base}assets/site/intro.mp4`, window.location.href).href;
+    const videoUrl = new URL(`${base}assets/site/intro-video.mp4`, window.location.href).href;
 
     buttons.forEach(button => {
         button.addEventListener('click', () => {
