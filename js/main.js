@@ -1,7 +1,7 @@
 const totalHeroImages = 12;
 const RandomNumber = Math.ceil(Math.random() * totalHeroImages);
 const heroImageUrl = "../assets/site/home-hero-"+RandomNumber+'.png';
-const heroImageUrlMobile = "../assets/site/home-hero-mobile-"+RandomNumber+'.png';
+const heroImageUrlMobile = "../assets/site/mobile-hero-"+RandomNumber+'.png';
 
 document.documentElement.style.setProperty('--bg', `url("${heroImageUrl}")`);
 document.documentElement.style.setProperty('--bgMobile', `url("${heroImageUrlMobile}")`);
@@ -173,8 +173,12 @@ function changeColorOfCar(img,element, id) {
     const oldImageBox = imageContainer.querySelector('.oldImageBox');
     const width = imageContainer.querySelector('.img').getBoundingClientRect().width;
 
-    element.parentElement.querySelector('.active').classList.remove('active');
+    element.parentElement.querySelectorAll('.active').forEach(active => {
+        active.classList.remove('active');
+        if (active.hasAttribute('aria-pressed')) active.setAttribute('aria-pressed', 'false');
+    });
     element.classList.add('active');
+    if (element.hasAttribute('aria-pressed')) element.setAttribute('aria-pressed', 'true');
     newImage.style.width = `${width}px`;
     oldImage.style.width = `${width}px`;
     oldImageBox.classList.add('fixWitdth');
@@ -284,9 +288,14 @@ function initCarDetail() {
     setText('overview-heading', car.name);
     setText('overview-copy', `${car.name} is a ${car.yearMade} ${car.make} vehicle powered by ${fuel.toLowerCase()} and equipped with ${car.transmission || 'an unspecified'} transmission.`);
 
-    const image = document.getElementById('car-image');
+    const imageContainer = document.getElementById('car-image-container');
+    imageContainer.id = `imageContainer-${car.id}`;
+    const image = imageContainer.querySelector('.newImage');
+    const oldImage = imageContainer.querySelector('.oldImage');
     image.src = getCarImagePath(car.imgSrc);
     image.alt = car.imgAlt || car.name;
+    oldImage.src = image.src;
+    oldImage.alt = image.alt;
 
     const highlightValues = [
         ['fa-calendar', 'Year', String(car.yearMade)],
@@ -332,34 +341,24 @@ function initCarDetail() {
     const colorContainer = document.getElementById('car-color-swatches');
     const colorBox = document.getElementById('car-color-box');
     colorBox.hidden = !colors.some(color => color.img);
-    colors.forEach((color, index) => {
+    let hasActiveColor = false;
+    colors.forEach(color => {
         if (!color.img) return;
 
         const swatch = document.createElement('button');
         swatch.type = 'button';
-        swatch.className = `circle${index === 0 ? ' active' : ''}`;
+        const isActive = !hasActiveColor;
+        hasActiveColor = true;
+        swatch.className = `circle${isActive ? ' active' : ''}`;
         swatch.dataset.clr = color.name;
         swatch.title = color.name;
         swatch.setAttribute('aria-label', `Show ${color.name}`);
-        swatch.setAttribute('aria-pressed', String(index === 0));
+        swatch.setAttribute('aria-pressed', String(isActive));
         swatch.style.setProperty('--clr', color.code || color.name);
         swatch.addEventListener('click', () => {
-            const imagePath = getCarImagePath(color.img);
-            if (image.src !== imagePath) {
-                image.classList.add('color-changing');
-                image.onload = () => image.classList.remove('color-changing');
-                image.onerror = () => {
-                    image.classList.remove('color-changing');
-                    console.error(`Unable to load ${color.name} image for ${car.name}: ${imagePath}`);
-                };
-                image.src = imagePath;
-            }
+            changeColorOfCar(color.img, swatch, car.id);
             image.alt = `${car.imgAlt || car.name} - ${color.name}`;
-            colorContainer.querySelectorAll('.circle').forEach(button => {
-                const isActive = button === swatch;
-                button.classList.toggle('active', isActive);
-                button.setAttribute('aria-pressed', String(isActive));
-            });
+            oldImage.alt = image.alt;
         });
         colorContainer.appendChild(swatch);
     });

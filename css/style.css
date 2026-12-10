@@ -301,15 +301,11 @@ textarea:focus {
 }
 
 .carDetail .car-detail-image {
-    width: min(58vw, 820px);
-    max-height: 58vh;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
     z-index: 1;
     transition: opacity 180ms ease;
-}
-
-.carDetail .car-detail-image.color-changing {
-    opacity: 0.35;
 }
 
 .carDetail .propertiesOfCars {
@@ -2422,10 +2418,6 @@ footer .content form input {
         top: 115px;
     }
 
-    .carDetail .car-detail-image {
-        width: 62vw;
-    }
-
     .carDetail .carInfoScrollAble {
         left: 30px;
         width: calc(100% - 60px);
@@ -2470,9 +2462,9 @@ footer .content form input {
         font-size: 48px;
     }
 
-    .carDetail .car-detail-image {
+    .carDetail .imageContainer {
         width: calc(100% - 40px);
-        max-height: 340px;
+        height: 340px;
         top: 44%;
     }
 
@@ -2537,9 +2529,9 @@ footer .content form input {
         gap: 4px;
     }
 
-    .carDetail .car-detail-image {
+    .carDetail .imageContainer {
         width: 94%;
-        max-height: 300px;
+        height: 300px;
         top: 43%;
     }
 
