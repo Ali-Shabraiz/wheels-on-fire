@@ -1,7 +1,7 @@
 const totalHeroImages = 12;
 const RandomNumber = Math.ceil(Math.random() * totalHeroImages);
 const heroImageUrl = "../assets/site/home-hero-"+RandomNumber+'.png';
-const heroImageUrlMobile = "../assets/site/mobile-hero-"+RandomNumber+'.png';
+const heroImageUrlMobile = "../assets/site/mobile-hero-"+RandomNumber+'.jpeg';
 
 document.documentElement.style.setProperty('--bg', `url("${heroImageUrl}")`);
 document.documentElement.style.setProperty('--bgMobile', `url("${heroImageUrlMobile}")`);
@@ -182,6 +182,8 @@ function changeColorOfCar(img,element, id) {
     newImage.style.width = `${width}px`;
     oldImage.style.width = `${width}px`;
     oldImageBox.classList.add('fixWitdth');
+    // oldImageBox.style.width = '150px';
+    // oldImageBox.querySelector('img').style.width = '500px';
     newImageBox.classList.add('fixWitdth');
     oldImageBox.style.setProperty('--w', `${width}px`);
     newImageBox.style.setProperty('--w', `${width}px`);
@@ -196,7 +198,7 @@ function changeColorOfCar(img,element, id) {
 }
 
 function getCarImagePath(image) {
-    const imagePath = image.startsWith('assets/') || image.startsWith('Fah Effect/')
+    const imagePath = image.startsWith('assets/')
         ? `${base}${image}`
         : `${base}assets/cars/${image}`;
     return new URL(imagePath, window.location.href).href;

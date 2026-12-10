@@ -2100,6 +2100,9 @@ footer .content form input {
         width: 100%;
     }
 }
+.carDetail .imageContainer .img img {
+    max-width: none;
+}
 
 @media (max-width: 600px) {
     nav .buttons button {
