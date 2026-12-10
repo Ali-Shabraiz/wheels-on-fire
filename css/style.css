@@ -1205,6 +1205,8 @@ footer .copyright {
     text-align: center;
     color: var(--silver);
     font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
 }
 
 footer .content .socialmediaicons {
