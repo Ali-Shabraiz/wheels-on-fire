@@ -1498,6 +1498,106 @@ footer .content form input {
     object-fit: cover;
 }
 
+.leadership-section {
+    margin: 50px 20px 80px;
+    padding: 64px 24px;
+    border-radius: 20px;
+    background: #f6f7f9;
+}
+
+.leadership-heading {
+    max-width: 700px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.leadership-eyebrow {
+    color: var(--primaryColor);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.leadership-heading h2 {
+    margin: 10px 0;
+    color: var(--blk);
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.leadership-heading h2::after,
+.leader-details h3::after {
+    display: none;
+}
+
+.leadership-heading p {
+    color: #686868;
+    line-height: 1.7;
+}
+
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.leader-card {
+    overflow: hidden;
+    border: 1px solid #e6e7e9;
+    border-radius: 16px;
+    background: var(--wte);
+    box-shadow: 0 12px 30px rgba(10, 10, 12, 0.08);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.leader-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(10, 10, 12, 0.13);
+}
+
+.leader-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #e8e8e8;
+}
+
+.leader-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 250ms ease;
+}
+
+.leader-card:hover .leader-photo img {
+    transform: scale(1.03);
+}
+
+.leader-details {
+    padding: 22px 24px 24px;
+}
+
+.leader-details span {
+    color: var(--primaryColor);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.leader-details h3 {
+    margin: 7px 0 0;
+    color: var(--blk);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
 .achievements,
 .whyUs,
 .servicesGrid {
@@ -1866,6 +1966,11 @@ footer .content form input {
         object-fit: cover;
     }
 
+    .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
     .motivation .col {
         flex: 1 1 0;
         min-width: 0;
@@ -2098,6 +2203,20 @@ footer .content form input {
     .motivation .col {
         flex: 0 1 auto;
         width: 100%;
+    }
+
+    .leadership-section {
+        margin: 36px 16px 56px;
+        padding: 42px 18px;
+    }
+
+    .leadership-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .leader-details {
+        padding: 18px 20px 20px;
     }
 }
 
