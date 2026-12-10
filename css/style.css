@@ -745,6 +745,12 @@ nav {
     top: 0;
 }
 
+nav.nav-scrolled {
+    background: rgba(0, 0, 0, 0.94);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+}
+
 nav .logo {
 
     height: 80px;

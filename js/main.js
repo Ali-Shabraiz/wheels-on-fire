@@ -55,6 +55,17 @@ document.querySelectorAll("nav").forEach((nav) => {
     });
 });
 
+function initScrolledNavigation() {
+    const navs = document.querySelectorAll('nav');
+    const updateScrolledState = () => {
+        const isScrolled = window.scrollY > 24;
+        navs.forEach(nav => nav.classList.toggle('nav-scrolled', isScrolled));
+    };
+
+    updateScrolledState();
+    window.addEventListener('scroll', updateScrolledState, { passive: true });
+}
+
 function initNavigationSearch() {
     document.querySelectorAll('nav .nav-search-toggle').forEach(searchButton => {
         const nav = searchButton.closest('nav');
@@ -429,6 +440,7 @@ function initThankYouDialog() {
 }
 
 initCarDetail();
+initScrolledNavigation();
 initNavigationSearch();
 initInventoryFilters();
 initThankYouDialog();
