@@ -118,6 +118,47 @@ function initNavigationSearch() {
     });
 }
 
+function initIntroVideo() {
+    const buttons = Array.from(document.querySelectorAll('.hero-section .buttons button'))
+        .filter(button => button.querySelector('.fa-play'));
+    if (!buttons.length) return;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'intro-video-dialog';
+    dialog.setAttribute('aria-label', 'Wheels on Fire introduction');
+    dialog.innerHTML = `
+        <button class="intro-video-close" type="button" aria-label="Close intro video">&times;</button>
+        <video controls autoplay playsinline preload="none" aria-label="Wheels on Fire introduction"></video>
+    `;
+    document.body.append(dialog);
+    const base = (document.body.classList.contains('homePage')) ? './' : '../';
+    const video = dialog.querySelector('video');
+    const closeButton = dialog.querySelector('.intro-video-close');
+    const videoUrl = new URL(`${base}assets/site/intro.mp4`, window.location.href).href;
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            video.src = videoUrl;
+            dialog.showModal();
+            video.play().catch(error => {
+                console.error('Unable to play the intro video:', error);
+            });
+        });
+    });
+
+    const stopVideo = () => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+    };
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', stopVideo);
+}
+
 function displayCarCards(data, base = '../') {
     var container = document.getElementById('cardContainer');
     if (!container) return;
@@ -442,6 +483,7 @@ function initThankYouDialog() {
 initCarDetail();
 initScrolledNavigation();
 initNavigationSearch();
+initIntroVideo();
 initInventoryFilters();
 initThankYouDialog();
 // document.querySelectorAll(".propertiesOfCars li").forEach((item) => {

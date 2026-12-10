@@ -914,6 +914,53 @@ nav .buttons button {
     cursor: pointer;
 }
 
+.intro-video-dialog {
+    position: fixed;
+    width: min(1000px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 48px 16px 16px;
+    overflow: visible;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background: #080809;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.intro-video-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+.intro-video-dialog video {
+    display: block;
+    width: 100%;
+    max-height: calc(100svh - 96px);
+    border-radius: 8px;
+    background: #000;
+}
+
+.intro-video-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--wte);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.intro-video-close:hover,
+.intro-video-close:focus-visible {
+    background: var(--primaryColor);
+}
+
 /* Featured Products */
 .contactDetails,
 .freturedProducts {
