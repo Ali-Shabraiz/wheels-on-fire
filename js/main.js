@@ -250,7 +250,7 @@ function changeColorOfCar(img,element, id,imgPreFix = '') {
 }
 
 function getCarImagePath(image) {
-    let prefix = (document.body.classList.contains('carDetail') ? 'transparent-' : '')
+    let prefix = (document.body.classList.contains('carDetail') ? 'Transparent-' : '')
   
     let index = image.lastIndexOf("/");
     let newImgPath = image.slice(0, index + 1) + prefix + image.slice(index + 1);
