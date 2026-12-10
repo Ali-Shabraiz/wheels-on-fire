@@ -254,7 +254,7 @@ function getCarImagePath(image) {
   
     let index = image.lastIndexOf("/");
     let newImgPath = image.slice(0, index + 1) + prefix + image.slice(index + 1);
-      if (prefix == 'transparent-') {
+      if (prefix == 'Transparent-') {
         newImgPath = newImgPath.replace(/\.[^/.]+$/, '.png');
     }
     console.log(newImgPath)
