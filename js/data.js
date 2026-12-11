@@ -36,28 +36,28 @@ const carsData = [
             {
                 code: '#111',
                 name: 'Black',
-                img: 'assets/cars/car-Toyota-Mark X-Black.jpeg'
+                img: 'assets/cars/car-Toyota-Mark-X-Black.jpeg'
             },
             {
                 code: '#808080',
                 name: 'Grey',
-                img: 'assets/cars/car-Toyota-Mark X-Grey.jpeg'
+                img: 'assets/cars/car-Toyota-Mark-X-Grey.jpeg'
             },
             {
                 code: '#f00',
                 name: 'Red',
-                img: 'assets/cars/car-Toyota-Mark X-Red.jpeg'
+                img: 'assets/cars/car-Toyota-Mark-X-Red.jpeg'
             },
             {
                 code: '#fff',
                 name: 'White',
-                img: 'assets/cars/car-Toyota-Mark X-White.jpeg'
+                img: 'assets/cars/car-Toyota-Mark-X-White.jpeg'
             }
         ],
         fuelCapacity: 2.5,
         power: 2499,
         price: 25000,
-        imgSrc: '../cars/car-Toyota-Mark X-Black.jpeg',
+        imgSrc: '../cars/car-Toyota-Mark-X-Black.jpeg',
         imgAlt: 'Toyota Mark X',
         featured: false
     },
