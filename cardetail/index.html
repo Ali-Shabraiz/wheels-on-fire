@@ -20,7 +20,7 @@
     <div class="main noBGIMG">
         <header>
             <nav>
-                <img src="../assets/site/logo.png" class="logo" alt="Logo for Wheels on fire">
+                <img src="../assets/site/logo.png" onclick="document.getElementById('startEngineSound').play()" class="logo" alt="Logo for Wheels on fire">
                 <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
                     aria-controls="primary-navigation">
                     <span class="fa fa-bars" aria-hidden="true"></span>
@@ -41,6 +41,7 @@
                 </div>
             </nav>
         </header>
+        <audio src="../assets/site/start-engine-sound.mp3" id="startEngineSound" class="displayNone"></audio>
         <section class="hero-section carDetail" id="car-detail-hero" hidden>
             <div class="content">
                 <div class="car-detail-heading">
