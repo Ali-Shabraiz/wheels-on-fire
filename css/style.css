@@ -67,7 +67,6 @@ textarea:focus {
     display: none;
 }
 .carDetail{
-    overflow: hidden;
     position: relative;
 }
 .carDetail img{
@@ -2830,7 +2829,6 @@ body.car-detail-not-found-page .car-detail-not-found .primaryColorButton:focus-v
     display: block;
     height: auto;
     min-height: clamp(700px, 100svh, 900px);
-    overflow: hidden;
     color: #f7f7f8;
     background:
         radial-gradient(ellipse at 76% 46%, rgba(230, 0, 0, 0.2), transparent 38%),
