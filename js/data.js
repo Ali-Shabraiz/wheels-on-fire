@@ -637,23 +637,24 @@ const carsData = [
             {
                 code: '#f00',
                 name: 'Red',
-                img: 'assets/cars/car-Peel p50-red- .jpeg'
+                img: 'assets/cars/car-Peel-p50-red.jpeg'
+                
             },
             {
                 code: '#111',
                 name: 'Black',
-                img: 'assets/cars/car-Peel p50-black-.jpeg'
+                img: 'assets/cars/car-Peel-p50-black.jpeg'
             },
             {
                 code: '#00008b',
                 name: 'Dark Blue',
-                img: 'assets/cars/car-Peel p50-darkblue-.jpeg'
+                img: 'assets/cars/car-Peel-p50-darkblue.jpeg'
             }
         ],
         fuelCapacity: 3.8,
         power: 49,
         price: 100000,
-        imgSrc: '../cars/car-Peel p50-red- .jpeg',
+        imgSrc: '../cars/car-Peel-p50-red.jpeg',
         imgAlt: 'Peel P50',
         featured: false
     },
