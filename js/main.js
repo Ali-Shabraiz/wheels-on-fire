@@ -223,7 +223,6 @@ function changeColorOfCar(img,element, id,imgPreFix = '') {
     const oldImage = imageContainer.querySelector('.oldImage');
     const newImageBox = imageContainer.querySelector('.newImageBox');
     const oldImageBox = imageContainer.querySelector('.oldImageBox');
-    const width = imageContainer.querySelector('.img').getBoundingClientRect().width;
 
     element.parentElement.querySelectorAll('.active').forEach(active => {
         active.classList.remove('active');
@@ -231,22 +230,44 @@ function changeColorOfCar(img,element, id,imgPreFix = '') {
     });
     element.classList.add('active');
     if (element.hasAttribute('aria-pressed')) element.setAttribute('aria-pressed', 'true');
-    newImage.style.width = `${width}px`;
-    oldImage.style.width = `${width}px`;
-    oldImageBox.classList.add('fixWitdth');
-    // oldImageBox.style.width = '150px';
-    // oldImageBox.querySelector('img').style.width = '500px';
-    newImageBox.classList.add('fixWitdth');
-    oldImageBox.style.setProperty('--w', `${width}px`);
-    newImageBox.style.setProperty('--w', `${width}px`);
-    newImage.src = imagePath;
-    imageContainer.classList.add('animate');
-    setTimeout(() => {
-        imageContainer.classList.remove('animate');
-        oldImage.src = imagePath;
-        newImageBox.classList.remove('fixWitdth');
-        oldImageBox.classList.remove('fixWitdth');
-    }, 800);
+
+    // Remember the latest click, so a slower, older image cannot replace it
+    imageContainer.latestImage = imagePath;
+
+    // Load the image in the background first
+    const loader = new Image();
+    loader.src = imagePath;
+    loader.decode()
+        .then(() => {
+            if (imageContainer.latestImage !== imagePath) return;
+
+            // If the previous effect is still running, finish it first
+            if (imageContainer.effectTimer) {
+                clearTimeout(imageContainer.effectTimer);
+                oldImage.src = newImage.src;
+                imageContainer.classList.remove('animate');
+                void imageContainer.offsetWidth; // lets the animation restart
+            }
+
+            const width = imageContainer.querySelector('.img').getBoundingClientRect().width;
+            newImage.style.width = `${width}px`;
+            oldImage.style.width = `${width}px`;
+            oldImageBox.style.setProperty('--w', `${width}px`);
+            newImageBox.style.setProperty('--w', `${width}px`);
+            oldImageBox.classList.add('fixWitdth');
+            newImageBox.classList.add('fixWitdth');
+            newImage.src = imagePath;
+            imageContainer.classList.add('animate');
+
+            imageContainer.effectTimer = setTimeout(() => {
+                imageContainer.effectTimer = null;
+                imageContainer.classList.remove('animate');
+                oldImage.src = imagePath;
+                newImageBox.classList.remove('fixWitdth');
+                oldImageBox.classList.remove('fixWitdth');
+            }, 800);
+        })
+        .catch(() => console.error('Image failed to load:', imagePath));
 }
 
 function getCarImagePath(image) {
