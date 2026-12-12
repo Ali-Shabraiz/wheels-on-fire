@@ -422,11 +422,6 @@ const carsData = [
                 img: 'assets/cars/car-Rolls-Royce-Cullinan-black.jpeg'
             },
             {
-                code: '#06f',
-                name: 'Blue',
-                img: 'assets/cars/car-Rolls-Royce-Cullinan-blue.jpeg'
-            },
-            {
                 code: '#008000',
                 name: 'Green',
                 img: 'assets/cars/car-Rolls-Royce-Cullinan-Green.jpeg'
