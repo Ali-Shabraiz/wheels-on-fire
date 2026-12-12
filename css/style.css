@@ -1504,12 +1504,17 @@ footer .content ul:not(.contactInfo) li::marker {
     content: '✓ ';
 }
 
-footer .content .contactInfo {
+footer .content .contactInfo
+{
     display: flex;
     flex-direction: column;
     gap: 5px;
     list-style-type: none;
     padding: 0;
+}
+footer .content .socialmediaicons li::marker{
+    /* list-style-type: none; */
+    content: '' !important;
 }
 
 footer .content .contactInfo span {
