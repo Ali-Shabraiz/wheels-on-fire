@@ -23,6 +23,11 @@ The website focuses on clean design, easy navigation, and an engaging user exper
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
 </p>
 
+
+- **HTML5:** builds the structure of our pages, such as the home, inventory and car detail pages.
+- **CSS3:** handles the design, layout, animations and mobile responsiveness.
+- **JavaScript:** adds interactivity, including search, filters, colour switching and showing car data.
+
 ##  Key Features
 
 - **Home Page:** An attractive landing page introducing the showroom.
